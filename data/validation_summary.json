@@ -1,0 +1,129 @@
+{
+  "verified_source_commit": "3cb8506524b0122cc5e60971e3c116f425546b95",
+  "snapshot_id": "soc-week1-v1",
+  "sources": {
+    "cisa_kev": {
+      "records": 1867,
+      "unique_ids": 1867,
+      "sha256_verified": true
+    },
+    "first_epss": {
+      "records": 434025,
+      "unique_ids": 434025,
+      "sha256_verified": true
+    },
+    "uci_incident": {
+      "records": 141712,
+      "unique_ids": 24918,
+      "sha256_verified": true
+    },
+    "nvd_2024": {
+      "records": 39393,
+      "unique_ids": 39393,
+      "sha256_verified": true
+    },
+    "nvd_2025": {
+      "records": 45781,
+      "unique_ids": 45781,
+      "sha256_verified": true
+    },
+    "nvd_2026": {
+      "records": 118773,
+      "unique_ids": 118773,
+      "sha256_verified": true
+    }
+  },
+  "raw_records": 781551,
+  "manifest_sha256": "e735fbae046cea209da30c35300b605da5a7041334c24a63b818902b20d165cd",
+  "synthetic_template": {
+    "version": "2.0",
+    "seed": 42,
+    "snapshot_date": "2026-12-25"
+  },
+  "tables": {
+    "dim_cve": {
+      "parquet": 438469,
+      "clickhouse": 438469
+    },
+    "fact_nvd": {
+      "parquet": 203947,
+      "clickhouse": 203947
+    },
+    "fact_kev": {
+      "parquet": 1867,
+      "clickhouse": 1867
+    },
+    "fact_epss": {
+      "parquet": 434025,
+      "clickhouse": 434025
+    },
+    "fact_tickets": {
+      "parquet": 24918,
+      "clickhouse": 24918
+    },
+    "fact_ticket_events": {
+      "parquet": 141712,
+      "clickhouse": 141712
+    },
+    "dim_pnl": {
+      "parquet": 5,
+      "clickhouse": 5
+    },
+    "dim_asset": {
+      "parquet": 1000,
+      "clickhouse": 1000
+    },
+    "fact_findings": {
+      "parquet": 15000,
+      "clickhouse": 15000
+    }
+  },
+  "date_ranges": {
+    "fact_nvd": {
+      "field": "published_at",
+      "min": "2023-11-28",
+      "max": "2026-12-24"
+    },
+    "fact_kev": {
+      "field": "date_added",
+      "min": "2021-11-03",
+      "max": "2026-12-23"
+    },
+    "fact_epss": {
+      "field": "score_date",
+      "min": "2026-12-24",
+      "max": "2026-12-24"
+    },
+    "fact_ticket_events": {
+      "field": "updated_at",
+      "min": "2016-02-29",
+      "max": "2017-02-18"
+    }
+  },
+  "metrics": {
+    "assets": 1000,
+    "scanned": 850,
+    "unscanned": 150,
+    "units": 5,
+    "findings": 15000,
+    "pairs": 15000,
+    "kev_overdue": 1562,
+    "overdue": 6455,
+    "unknown": 525,
+    "independently_counted": 1562,
+    "difference": 4893,
+    "events": 141712,
+    "tickets": 24918,
+    "months": 12,
+    "history": 248938,
+    "affected_assets": 810,
+    "distinct_cves": 8371,
+    "kev_findings": 3000
+  },
+  "warehouse_rows": 1260943,
+  "tests": {
+    "passed": 653,
+    "skipped": 0
+  },
+  "checked_utc": "2026-12-27T10:48:11+00:00"
+}
