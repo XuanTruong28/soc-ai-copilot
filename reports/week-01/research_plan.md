@@ -8,7 +8,7 @@ Kết quả “0 finding Critical” có thể đến từ một đơn vị đã
 
 **Em chọn câu 2 vì có thể xác định lỗi ngay ở bước chọn dữ liệu.** Trong bộ UCI, 24.918 ticket có 141.712 lượt cập nhật. Hai câu “Có bao nhiêu ticket?” và “Có bao nhiêu lượt cập nhật ticket?” dùng gần như cùng từ khóa nhưng cần đếm hai đối tượng khác nhau. Ngược lại, “Cuối tháng 5 còn bao nhiêu phiếu chưa đóng?” và “Khi tháng 5 kết thúc, còn tồn bao nhiêu ticket?” cần cùng dữ liệu lịch sử.
 
-BM25 có thể bỏ sót fact khi cách hỏi ít trùng từ với mô tả trong danh mục. Từ góp ý của nhóm, em sẽ dùng **doc2query kết hợp embedding** làm mốc so sánh chính. Với mỗi fact, doc2query sinh các câu hỏi mẫu từ mô tả. Hệ thống dùng embedding để tìm các fact gần câu hỏi người dùng về nghĩa.
+BM25 có thể bỏ sót fact khi cách hỏi ít trùng từ với mô tả trong danh mục. Từ góp ý của chị, em sẽ dùng **doc2query kết hợp embedding** làm mốc so sánh chính. Với mỗi fact, doc2query sinh các câu hỏi mẫu từ mô tả. Hệ thống dùng embedding để tìm các fact gần câu hỏi người dùng về nghĩa.
 
 **Hướng em muốn thử là xếp hạng lại theo đối tượng cần đếm và thời điểm.** Từ 20 ứng viên do doc2query và embedding tìm được, em dùng một mô hình xếp hạng (cross-encoder) đọc từng cặp câu hỏi và mô tả fact, bao gồm ý nghĩa một dòng và phạm vi thời gian. Năm fact đứng đầu được chuyển cho Copilot chọn. Em muốn biết bước này có giúp phân biệt ticket với lượt cập nhật, trạng thái hiện tại với lịch sử hay không.
 
