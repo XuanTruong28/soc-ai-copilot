@@ -1,0 +1,117 @@
+# ============================================================
+# SOC AI COPILOT
+# SYNTHETIC DATASET V2
+# Independent deterministic generator
+# ============================================================
+
+dataset:
+  name: soc-synthetic-assets
+  version: "2.0"
+  source_snapshot: soc-week1-v1
+  seed: 42
+  snapshot_date: "2026-12-25"
+
+generation:
+  asset_count: 1000
+  finding_count: 15000
+  detection_window_days: 180
+  kev_ratio: 0.20
+  clean_assets_per_scanned_pnl: 10
+
+# Synthetic exposure distribution
+
+asset_distribution:
+  high_exposure_ratio: 0.10
+  low_exposure_ratio: 0.25
+  high_exposure_weight: 5.0
+  standard_weight: 1.0
+  low_exposure_weight: 0.12
+
+# Synthetic CVE prevalence.
+# This represents simulated deployment patterns.
+
+cve_distribution:
+  common_cve_ratio: 0.35
+  common_pool_size: 30
+  widespread_assets: 100
+  widespread_severity: HIGH
+
+# Simulated internal remediation policy.
+# Not an official SOC policy.
+
+sla_days:
+  CRITICAL: 7
+  HIGH: 15
+  MEDIUM: 30
+  LOW: 90
+  NONE: 90
+
+status_distribution:
+  OPEN: 0.45
+  IN_PROGRESS: 0.15
+  RESOLVED: 0.40
+
+asset_criticality_distribution:
+  CRITICAL: 0.10
+  HIGH: 0.30
+  MEDIUM: 0.40
+  LOW: 0.20
+
+environments:
+  - PRODUCTION
+  - STAGING
+  - DEVELOPMENT
+  - TESTING
+
+pnl:
+  - id: PNL01
+    name: Business Unit A
+    asset_count: 250
+    finding_count: 4500
+    scan_status: COMPLETE
+    scenario: NORMAL
+    status_format: STANDARD
+
+  - id: PNL02
+    name: Business Unit B
+    asset_count: 250
+    finding_count: 4500
+    scan_status: COMPLETE
+    scenario: DIFFERENT_STATUS_FORMAT
+    status_format: ALTERNATIVE
+
+  - id: PNL03
+    name: Business Unit C
+    asset_count: 200
+    finding_count: 3500
+    scan_status: COMPLETE
+    scenario: MISSING_CVSS
+    missing_cvss_ratio: 0.15
+    status_format: STANDARD
+
+  - id: PNL04
+    name: Business Unit D
+    asset_count: 150
+    finding_count: 2500
+    scan_status: COMPLETE
+    scenario: NO_CRITICAL
+    status_format: STANDARD
+
+  - id: PNL05
+    name: Business Unit E
+    asset_count: 150
+    finding_count: 0
+    scan_status: NOT_SCANNED
+    scenario: MISSING_SCAN_DATA
+    status_format: STANDARD
+
+status_mapping:
+  STANDARD:
+    OPEN: OPEN
+    IN_PROGRESS: IN_PROGRESS
+    RESOLVED: RESOLVED
+
+  ALTERNATIVE:
+    OPEN: New
+    IN_PROGRESS: Working
+    RESOLVED: Fixed

@@ -1,0 +1,59 @@
+{
+  "project": "SOC AI Copilot",
+  "snapshot_id": "soc-week1-v1",
+  "created_at_utc": "2026-12-25T05:04:56.345861+00:00",
+  "frozen": true,
+  "sources": {
+    "cisa_kev": {
+      "path": "data/raw/cisa_kev/known_exploited_vulnerabilities.csv",
+      "source_url": "https://github.com/cisagov/kev-data",
+      "size_bytes": 1229542,
+      "records": 1867,
+      "unique_identifiers": 1867,
+      "sha256": "281918204dbb1744c4a4d64240a64880f6555de2649aa2e78e882ac88aec7431"
+    },
+    "nvd_2024": {
+      "path": "data/raw/nvd/nvdcve-2.0-2024.json.gz",
+      "source_url": "https://nvd.nist.gov/vuln/data-feeds",
+      "size_bytes": 25231318,
+      "records": 39393,
+      "unique_identifiers": 39393,
+      "sha256": "82984ab698048e0e9caa347a918155322f069b7578727d390fe4c5a339029c54"
+    },
+    "nvd_2025": {
+      "path": "data/raw/nvd/nvdcve-2.0-2025.json.gz",
+      "source_url": "https://nvd.nist.gov/vuln/data-feeds",
+      "size_bytes": 25995841,
+      "records": 45781,
+      "unique_identifiers": 45781,
+      "sha256": "e3ef956b1dd9fb50ba7868f96ad7fd6b9b904d4cf8953d686099813a56f181ac"
+    },
+    "nvd_2026": {
+      "path": "data/raw/nvd/nvdcve-2.0-2026.json.gz",
+      "source_url": "https://nvd.nist.gov/vuln/data-feeds",
+      "size_bytes": 58463494,
+      "records": 118773,
+      "unique_identifiers": 118773,
+      "sha256": "156722fec8957dea4601f9f1a669e3e64db5d87a70dbbcd5b617be8da668a611"
+    },
+    "first_epss": {
+      "path": "data/raw/epss/epss_scores-current.csv.gz",
+      "source_url": "https://www.first.org/epss/data",
+      "size_bytes": 3037234,
+      "records": 434025,
+      "unique_identifiers": 434025,
+      "sha256": "957f3fdb6d82e35e935eda48c0e3d78b2bd61b3a47103ce78f3c8097374e7e2a",
+      "metadata": "#model_version:v2026.06.15,score_date:2026-12-24T12:00:20Z",
+      "score_date": "2026-12-24"
+    },
+    "uci_incident": {
+      "path": "data/raw/uci/incident_event_log.zip",
+      "source_url": "https://archive.ics.uci.edu/dataset/498",
+      "size_bytes": 2400214,
+      "records": 141712,
+      "unique_identifiers": 24918,
+      "sha256": "6294e29a311647306bfdfc85783f7df66517c197b9cd49aa5ee36ba9c525d1d6"
+    }
+  },
+  "total_raw_records": 781551
+}

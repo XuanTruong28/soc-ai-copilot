@@ -1,0 +1,840 @@
+catalog_version: 1.0.0
+contract_version: 1.0.0
+catalog_type: facts
+database: soc_warehouse
+language: vi
+facts:
+  findings:
+    id: findings
+    display_name: Lỗ hổng trên tài sản
+    kind: fact
+    domain: vulnerability_management
+    entity: asset_vulnerability
+    source: fact_findings
+    source_type: table
+    description: Các lỗ hổng được ghi nhận trên từng tài sản. Hỗ trợ phân tích mức độ nghiêm trọng, trạng thái xử
+      lý, quá hạn SLA, KEV và số tài sản bị ảnh hưởng.
+    grain: Một dòng đại diện cho một cặp tài sản và CVE.
+    primary_key:
+    - finding_id
+    temporal_scope: snapshot
+    default_time_dimension: snapshot_date
+    time_dimensions:
+    - snapshot_date
+    - detected_at
+    - due_date
+    - resolved_at
+    default_measure: finding_count
+    supported_measures:
+    - finding_count
+    - affected_asset_count
+    - distinct_cve_count
+    - kev_finding_count
+    - overdue_finding_count
+    - unresolved_finding_count
+    - missing_cvss_count
+    - unknown_overdue_count
+    - avg_cvss_score
+    supported_dimensions:
+    - finding_id
+    - asset_id
+    - cve_id
+    - severity
+    - cvss_score
+    - is_kev
+    - status
+    - status_raw
+    - detected_at
+    - sla_days
+    - due_date
+    - resolved_at
+    - is_overdue
+    - snapshot_date
+    - is_synthetic
+    joined_dimensions:
+    - pnl_id
+    - pnl_name
+    - hostname
+    - asset_type
+    - environment
+    - asset_criticality
+    - scan_status
+    relationships:
+    - findings_to_assets
+    - findings_to_cve_registry
+    counting_rules:
+    - Đếm finding theo từng cặp tài sản và CVE.
+    - Đếm tài sản bị ảnh hưởng bằng asset_id không trùng.
+    - Đếm mã lỗ hổng bằng cve_id không trùng.
+    - Sử dụng is_kev khi yêu cầu phạm vi thuộc danh mục KEV.
+    - Sử dụng is_overdue cho trạng thái quá hạn SLA.
+    - Sử dụng status đã chuẩn hóa cho bộ lọc nghiệp vụ.
+    coverage:
+      mode: asset_scan
+      population_fact: assets
+      population_key: asset_id
+      coverage_dimensions:
+      - scan_status
+      - last_scan_date
+      nullable_semantics:
+        severity: unknown_severity
+        cvss_score: unknown_score
+        is_overdue: unknown_overdue_status
+        resolved_at: resolution_time_unavailable
+        due_date: unknown_deadline
+        sla_days: unknown_sla
+      zero_requires_control: true
+    limitations:
+    - Không suy ra toàn bộ tài sản từ bảng findings.
+    - Không coi thiếu điểm CVSS là điểm bằng 0.
+    - Không coi quá hạn chưa xác định là chưa quá hạn.
+    - Không kết luận tài sản an toàn nếu chưa có dữ liệu quét.
+    - KEV cho biết tình trạng khai thác đã biết của CVE.
+    retrieval:
+      aliases:
+      - lỗ hổng trên máy
+      - điểm yếu trên tài sản
+      - lỗ hổng cần khắc phục
+      - máy bị dính CVE
+      - phát hiện lỗ hổng
+      - vulnerability findings
+      - asset vulnerabilities
+      - security findings
+      keywords:
+      - finding
+      - remediation
+      - patch
+      - unpatched
+      - quá hạn
+      - chưa vá
+      - SLA
+      - KEV
+      - ảnh hưởng
+      example_queries:
+      - Những máy nào đang có điểm yếu chưa được khắc phục?
+      - Thống kê số phát hiện theo từng mức độ nghiêm trọng.
+      - Có bao nhiêu tài sản bị ảnh hưởng bởi các CVE thuộc KEV?
+      - Đơn vị nào còn nhiều finding quá hạn nhất?
+      confusable_with:
+      - assets
+      - vulnerabilities
+      - known_exploited
+      - cve_registry
+    enabled: true
+  vulnerabilities:
+    id: vulnerabilities
+    display_name: Thông tin lỗ hổng NVD
+    kind: fact
+    domain: vulnerability_intelligence
+    entity: cve
+    source: fact_nvd
+    source_type: table
+    description: Thông tin CVE từ các nguồn NVD đã chọn, bao gồm thời điểm công bố, CVSS, mức độ nghiêm trọng, CWE
+      và trạng thái CVE.
+    grain: Một dòng đại diện cho một CVE trong tập NVD đã tải.
+    primary_key:
+    - cve_id
+    temporal_scope: publication_history
+    default_time_dimension: published_at
+    time_dimensions:
+    - published_at
+    - last_modified_at
+    default_measure: nvd_cve_count
+    supported_measures:
+    - nvd_cve_count
+    - non_rejected_cve_count
+    - rejected_cve_count
+    - missing_cvss_count
+    - avg_cvss_score
+    - max_cvss_score
+    supported_dimensions:
+    - cve_id
+    - cve_year
+    - source_year
+    - published_at
+    - last_modified_at
+    - vuln_status
+    - is_rejected
+    - description
+    - cwes
+    - cvss_version
+    - cvss_score
+    - severity
+    - cvss_source
+    - cvss_vector
+    joined_dimensions:
+    - has_kev
+    - has_epss
+    relationships:
+    - vulnerabilities_to_cve_registry
+    counting_rules:
+    - Đếm theo CVE không trùng.
+    - Phân biệt tất cả bản ghi và CVE không bị rejected.
+    - Dùng published_at khi hỏi thời điểm công bố.
+    - Dùng source_year khi hỏi năm của file dữ liệu.
+    coverage:
+      mode: selected_annual_feeds
+      source_years:
+      - 2024
+      - 2025
+      - 2026
+      nullable_semantics:
+        cvss_score: unknown_score
+        severity: unknown_severity
+        cvss_version: unknown_version
+        cwes: unknown_weakness
+      zero_requires_control: true
+    limitations:
+    - Chỉ bao phủ các file NVD được lựa chọn.
+    - Năm mã CVE và năm công bố có thể khác nhau.
+    - Thiếu NVD không chứng minh CVE không tồn tại.
+    - Không lưu trạng thái vá trên từng tài sản.
+    retrieval:
+      aliases:
+      - danh sách CVE NVD
+      - lỗ hổng đã công bố
+      - thông tin CVSS
+      - dữ liệu lỗ hổng quốc gia
+      - NVD vulnerabilities
+      - published CVEs
+      keywords:
+      - NVD
+      - CVSS
+      - CWE
+      - severity
+      - published
+      - rejected
+      - điểm nghiêm trọng
+      example_queries:
+      - Có bao nhiêu CVE được công bố trong tháng này?
+      - Liệt kê các CVE có điểm CVSS cao.
+      - Thống kê lỗ hổng theo phiên bản CVSS.
+      confusable_with:
+      - findings
+      - cve_registry
+      - known_exploited
+      - exploit_probability
+    enabled: true
+  known_exploited:
+    id: known_exploited
+    display_name: Danh mục lỗ hổng đã bị khai thác
+    kind: fact
+    domain: vulnerability_intelligence
+    entity: known_exploited_cve
+    source: fact_kev
+    source_type: table
+    description: Danh mục CISA KEV gồm các CVE được xác nhận đã bị khai thác, ngày thêm vào danh mục và hạn xử lý
+      do CISA công bố.
+    grain: Một dòng đại diện cho một CVE thuộc danh mục CISA KEV.
+    primary_key:
+    - cve_id
+    temporal_scope: catalog_history
+    default_time_dimension: date_added
+    time_dimensions:
+    - date_added
+    - due_date
+    default_measure: kev_cve_count
+    supported_measures:
+    - kev_cve_count
+    - distinct_vendor_count
+    - distinct_product_count
+    supported_dimensions:
+    - cve_id
+    - vendor
+    - product
+    - vulnerability_name
+    - date_added
+    - due_date
+    - description
+    - required_action
+    - ransomware_use
+    - cwes
+    - forensic_triage
+    - notes
+    joined_dimensions:
+    - has_nvd
+    - has_epss
+    relationships:
+    - known_exploited_to_cve_registry
+    counting_rules:
+    - Đếm mã CVE thuộc danh mục KEV.
+    - Sử dụng date_added khi hỏi ngày được thêm vào KEV.
+    - Hạn xử lý tại đây là thời hạn của danh mục CISA.
+    coverage:
+      mode: catalog_snapshot
+      nullable_semantics:
+        cwes: unknown_weakness
+      zero_requires_control: true
+    limitations:
+    - Không xác nhận trạng thái khắc phục của tài sản cụ thể.
+    - Hạn CISA và hạn SLA trên tài sản có ý nghĩa khác nhau.
+    - Không sử dụng KEV để suy ra xác suất EPSS.
+    retrieval:
+      aliases:
+      - danh mục KEV
+      - lỗ hổng bị khai thác thực tế
+      - CVE đã bị khai thác
+      - CISA KEV
+      - known exploited vulnerabilities
+      keywords:
+      - KEV
+      - CISA
+      - exploitation
+      - ransomware
+      - vendor
+      - product
+      - hạn CISA
+      example_queries:
+      - Những lỗ hổng nào vừa được thêm vào KEV?
+      - Nhà cung cấp nào có nhiều CVE thuộc KEV?
+      - Liệt kê các lỗ hổng có hạn xử lý do CISA công bố.
+      confusable_with:
+      - findings
+      - vulnerabilities
+      - exploit_probability
+    enabled: true
+  exploit_probability:
+    id: exploit_probability
+    display_name: Xác suất khai thác EPSS
+    kind: fact
+    domain: vulnerability_intelligence
+    entity: cve_exploitation_probability
+    source: fact_epss
+    source_type: table
+    description: Điểm EPSS và percentile của từng CVE tại ngày dữ liệu được chốt, phục vụ phân tích xác suất khai
+      thác.
+    grain: Một dòng đại diện cho một CVE tại một ngày tính điểm.
+    primary_key:
+    - cve_id
+    - score_date
+    temporal_scope: daily_score_snapshot
+    default_time_dimension: score_date
+    time_dimensions:
+    - score_date
+    default_measure: epss_cve_count
+    supported_measures:
+    - epss_cve_count
+    - avg_epss_score
+    - max_epss_score
+    - avg_epss_percentile
+    supported_dimensions:
+    - cve_id
+    - epss_score
+    - percentile
+    - score_date
+    - model_version
+    joined_dimensions:
+    - has_nvd
+    - has_kev
+    relationships:
+    - exploit_probability_to_cve_registry
+    counting_rules:
+    - Đếm CVE không trùng trong phạm vi ngày yêu cầu.
+    - EPSS score có miền giá trị từ 0 đến 1.
+    - Phân biệt EPSS score với percentile.
+    coverage:
+      mode: single_score_date
+      date_dimension: score_date
+      nullable_semantics: {}
+      zero_requires_control: true
+    limitations:
+    - Dữ liệu hiện tại chỉ có một ngày tính điểm.
+    - Không hỗ trợ suy luận xu hướng lịch sử EPSS.
+    - Xác suất khai thác không chứng minh đã bị khai thác.
+    retrieval:
+      aliases:
+      - điểm EPSS
+      - khả năng bị khai thác
+      - xác suất exploit
+      - exploit probability
+      - EPSS score
+      keywords:
+      - EPSS
+      - probability
+      - percentile
+      - xác suất
+      - FIRST
+      - khả năng khai thác
+      example_queries:
+      - Những CVE nào có xác suất khai thác cao nhất?
+      - Điểm EPSS trung bình của các CVE là bao nhiêu?
+      - Liệt kê các lỗ hổng có percentile cao.
+      confusable_with:
+      - known_exploited
+      - vulnerabilities
+      - findings
+    enabled: true
+  tickets:
+    id: tickets
+    display_name: Ticket ở trạng thái cuối
+    kind: fact
+    domain: incident_management
+    entity: ticket
+    source: fact_tickets
+    source_type: table
+    description: Thông tin cuối cùng đã ghi nhận của từng ticket. Phục vụ đếm ticket, phân tích ưu tiên và trạng
+      thái cuối.
+    grain: Một dòng đại diện cho một ticket ở sự kiện cuối cùng.
+    primary_key:
+    - ticket_id
+    temporal_scope: final_recorded_state
+    default_time_dimension: null
+    time_dimensions:
+    - opened_at
+    - updated_at
+    - resolved_at
+    - closed_at
+    default_measure: ticket_count
+    supported_measures:
+    - ticket_count
+    - active_ticket_count
+    - closed_ticket_count
+    - reopened_ticket_count
+    - avg_ticket_resolution_hours
+    supported_dimensions:
+    - ticket_id
+    - latest_event_id
+    - status
+    - active
+    - priority
+    - impact
+    - urgency
+    - category
+    - subcategory
+    - assignment_group
+    - assigned_to
+    - reopen_count
+    - reassignment_count
+    - update_count
+    - made_sla
+    - opened_at
+    - updated_at
+    - resolved_at
+    - closed_at
+    - closed_code
+    joined_dimensions: []
+    relationships: []
+    counting_rules:
+    - Đếm một lần cho mỗi ticket.
+    - Dữ liệu phản ánh trạng thái cuối đã ghi nhận.
+    - Phân biệt thời điểm mở, cập nhật, xử lý và đóng ticket.
+    - Cần xác định định nghĩa trạng thái mở trước khi đếm.
+    coverage:
+      mode: final_recorded_state
+      nullable_semantics:
+        resolved_at: unknown_resolution_time
+        assigned_to: unassigned_or_unknown
+        assignment_group: unknown_assignment
+      zero_requires_control: true
+    limitations:
+    - Không thể hiện trạng thái ticket tại một thời điểm lịch sử.
+    - Không phải dữ liệu ticket thời gian thực.
+    - Không có quan hệ nghiệp vụ xác minh với bảng CVE hoặc tài sản.
+    retrieval:
+      aliases:
+      - ticket
+      - phiếu sự cố
+      - yêu cầu xử lý
+      - trạng thái cuối ticket
+      - incident ticket
+      - final ticket state
+      keywords:
+      - ticket
+      - incident
+      - priority
+      - SLA
+      - resolved
+      - closed
+      - phiếu
+      example_queries:
+      - Thống kê ticket theo mức ưu tiên.
+      - Có bao nhiêu ticket đã được đóng?
+      - Thời gian xử lý trung bình của các ticket là bao lâu?
+      confusable_with:
+      - ticket_events
+      - ticket_snapshot
+    enabled: true
+  ticket_events:
+    id: ticket_events
+    display_name: Lịch sử cập nhật ticket
+    kind: fact
+    domain: incident_management
+    entity: ticket_event
+    source: fact_ticket_events
+    source_type: table
+    description: Nhật ký sự kiện cập nhật ticket, phục vụ phân tích số lần thay đổi, hoạt động cập nhật và lịch
+      sử trạng thái.
+    grain: Một dòng đại diện cho một sự kiện cập nhật ticket.
+    primary_key:
+    - event_id
+    temporal_scope: event_history
+    default_time_dimension: updated_at
+    time_dimensions:
+    - opened_at
+    - updated_at
+    - resolved_at
+    - closed_at
+    default_measure: ticket_event_count
+    supported_measures:
+    - ticket_event_count
+    - distinct_ticket_count
+    supported_dimensions:
+    - event_id
+    - ticket_id
+    - status
+    - active
+    - priority
+    - impact
+    - urgency
+    - category
+    - subcategory
+    - assignment_group
+    - assigned_to
+    - reopen_count
+    - reassignment_count
+    - update_count
+    - made_sla
+    - opened_at
+    - updated_at
+    - resolved_at
+    - closed_at
+    - closed_code
+    joined_dimensions: []
+    relationships:
+    - ticket_events_to_tickets
+    counting_rules:
+    - Đếm dòng khi câu hỏi yêu cầu số sự kiện.
+    - Đếm ticket_id không trùng khi yêu cầu số ticket từng phát sinh sự kiện.
+    - Không cộng trực tiếp các bộ đếm tích lũy qua mọi sự kiện.
+    coverage:
+      mode: event_history
+      date_dimension: updated_at
+      nullable_semantics:
+        resolved_at: unknown_resolution_time
+        assigned_to: unassigned_or_unknown
+        assignment_group: unknown_assignment
+      zero_requires_control: true
+    limitations:
+    - Một ticket có thể xuất hiện nhiều lần.
+    - Sự kiện có trạng thái Active không đồng nghĩa ticket còn Active cuối kỳ.
+    - Cần tái dựng trạng thái nếu phân tích tại thời điểm cụ thể.
+    retrieval:
+      aliases:
+      - lịch sử ticket
+      - nhật ký cập nhật
+      - sự kiện ticket
+      - ticket event log
+      - incident history
+      - lịch sử thay đổi trạng thái
+      keywords:
+      - event
+      - update
+      - log
+      - history
+      - cập nhật
+      - thay đổi
+      example_queries:
+      - Có bao nhiêu lượt cập nhật ticket?
+      - Những ticket nào có nhiều sự kiện nhất?
+      - Thống kê sự kiện cập nhật theo ngày.
+      confusable_with:
+      - tickets
+      - ticket_snapshot
+    enabled: true
+  ticket_snapshot:
+    id: ticket_snapshot
+    display_name: Trạng thái ticket cuối tháng
+    kind: fact
+    domain: incident_management
+    entity: ticket_month_state
+    source: v_ticket_snapshot
+    source_type: view
+    description: Trạng thái mới nhất của từng ticket tại các mốc cuối tháng, được tái dựng từ nhật ký sự kiện ticket.
+    grain: Một dòng đại diện cho một ticket tại một mốc cuối tháng.
+    primary_key:
+    - ticket_id
+    - snapshot_date
+    temporal_scope: monthly_snapshot
+    default_time_dimension: snapshot_date
+    time_dimensions:
+    - snapshot_date
+    - opened_at
+    - updated_at
+    default_measure: snapshot_ticket_count
+    supported_measures:
+    - snapshot_ticket_count
+    - distinct_ticket_count
+    - active_ticket_count
+    - closed_ticket_count
+    supported_dimensions:
+    - snapshot_date
+    - ticket_id
+    - event_id
+    - status
+    - active
+    - priority
+    - impact
+    - urgency
+    - category
+    - subcategory
+    - assignment_group
+    - assigned_to
+    - reopen_count
+    - reassignment_count
+    - update_count
+    - opened_at
+    - updated_at
+    joined_dimensions: []
+    relationships:
+    - ticket_snapshot_to_tickets
+    counting_rules:
+    - Đếm ticket trong một snapshot hoặc gom nhóm theo snapshot_date.
+    - Không cộng ticket của nhiều snapshot thành số ticket duy nhất.
+    - Khi đếm qua nhiều tháng cần xác định ticket hay ticket-tháng.
+    - Trạng thái Active và khái niệm ticket chưa đóng cần được phân biệt.
+    coverage:
+      mode: month_end_snapshots
+      date_dimension: snapshot_date
+      requires_time_scope: true
+      allowed_grains:
+      - month
+      nullable_semantics:
+        assigned_to: unassigned_or_unknown
+        assignment_group: unknown_assignment
+      zero_requires_control: true
+    limitations:
+    - Chỉ hỗ trợ những mốc cuối tháng có trong view.
+    - Không suy diễn trạng thái của ngày nằm giữa tháng.
+    - Không sử dụng trạng thái cuối của ticket để thay thế trạng thái lịch sử.
+    retrieval:
+      aliases:
+      - ticket cuối tháng
+      - ticket tại thời điểm
+      - snapshot ticket
+      - trạng thái lịch sử
+      - ticket as of
+      - monthly ticket state
+      keywords:
+      - snapshot
+      - cuối tháng
+      - tại ngày
+      - as of
+      - historical
+      - tồn đọng cuối kỳ
+      example_queries:
+      - Tại cuối tháng có bao nhiêu ticket đang Active?
+      - So sánh số ticket theo trạng thái giữa các tháng.
+      - Liệt kê ticket đang chờ xử lý tại cuối kỳ.
+      confusable_with:
+      - tickets
+      - ticket_events
+    enabled: true
+  assets:
+    id: assets
+    display_name: Danh mục tài sản
+    kind: dimension_entity
+    domain: asset_management
+    entity: asset
+    source: dim_asset
+    source_type: table
+    description: Danh mục toàn bộ tài sản đã đăng ký, gồm tài sản đã quét, chưa quét và tài sản không có finding.
+    grain: Một dòng đại diện cho một tài sản.
+    primary_key:
+    - asset_id
+    temporal_scope: snapshot
+    default_time_dimension: snapshot_date
+    time_dimensions:
+    - snapshot_date
+    - last_scan_date
+    default_measure: asset_count
+    supported_measures:
+    - asset_count
+    - scanned_asset_count
+    - unscanned_asset_count
+    - asset_scan_coverage_rate
+    supported_dimensions:
+    - asset_id
+    - hostname
+    - asset_type
+    - pnl_id
+    - environment
+    - asset_criticality
+    - scan_status
+    - last_scan_date
+    - snapshot_date
+    - is_synthetic
+    joined_dimensions:
+    - pnl_name
+    relationships:
+    - assets_to_business_units
+    counting_rules:
+    - Đếm tài sản theo asset_id.
+    - Bao gồm tài sản chưa quét và tài sản chưa ghi nhận finding.
+    - Phân biệt số tài sản đã đăng ký và số tài sản bị ảnh hưởng.
+    coverage:
+      mode: asset_inventory
+      coverage_dimensions:
+      - scan_status
+      - last_scan_date
+      nullable_semantics:
+        last_scan_date: no_recorded_scan
+      zero_requires_control: true
+    limitations:
+    - Không thể xác định mức độ lỗ hổng chỉ từ danh mục tài sản.
+    - Asset criticality khác với vulnerability severity.
+    - Không có finding chưa đủ để kết luận tài sản an toàn.
+    retrieval:
+      aliases:
+      - máy chủ
+      - tài sản
+      - máy
+      - host
+      - server
+      - asset inventory
+      - danh sách máy
+      keywords:
+      - asset
+      - server
+      - host
+      - hostname
+      - inventory
+      - scan
+      - environment
+      example_queries:
+      - Hệ thống đang quản lý bao nhiêu tài sản?
+      - Có bao nhiêu máy chưa được quét?
+      - Thống kê máy chủ theo từng đơn vị.
+      - Tỷ lệ tài sản đã quét là bao nhiêu?
+      confusable_with:
+      - findings
+      - business_units
+    enabled: true
+  business_units:
+    id: business_units
+    display_name: Danh mục đơn vị sở hữu
+    kind: dimension_entity
+    domain: asset_management
+    entity: business_unit
+    source: dim_pnl
+    source_type: table
+    description: Danh mục đơn vị sở hữu tài sản, dùng để xác định phạm vi tổ chức và đối chiếu sự tồn tại của một
+      đơn vị.
+    grain: Một dòng đại diện cho một đơn vị sở hữu.
+    primary_key:
+    - pnl_id
+    temporal_scope: snapshot
+    default_time_dimension: snapshot_date
+    time_dimensions:
+    - snapshot_date
+    default_measure: business_unit_count
+    supported_measures:
+    - business_unit_count
+    supported_dimensions:
+    - pnl_id
+    - pnl_name
+    - snapshot_date
+    - is_synthetic
+    joined_dimensions: []
+    relationships: []
+    counting_rules:
+    - Đếm theo pnl_id không trùng.
+    - Bao gồm đơn vị chưa có dữ liệu quét tài sản.
+    coverage:
+      mode: business_unit_registry
+      nullable_semantics: {}
+      zero_requires_control: true
+    limitations:
+    - Sự tồn tại của đơn vị không bảo đảm có dữ liệu quét.
+    - Đếm tài sản hoặc finding cần chọn nguồn nghiệp vụ tương ứng.
+    retrieval:
+      aliases:
+      - đơn vị
+      - đơn vị sở hữu
+      - khối nghiệp vụ
+      - PnL
+      - business unit
+      - asset owner unit
+      keywords:
+      - pnl
+      - business unit
+      - ownership
+      - đơn vị
+      - quản lý tài sản
+      example_queries:
+      - Danh mục có những đơn vị nào?
+      - Có bao nhiêu đơn vị sở hữu được đăng ký?
+      - Mã đơn vị này có tồn tại trong danh mục không?
+      confusable_with:
+      - assets
+      - findings
+    enabled: true
+  cve_registry:
+    id: cve_registry
+    display_name: Danh mục CVE hợp nhất
+    kind: dimension_entity
+    domain: vulnerability_intelligence
+    entity: cve_registry_entry
+    source: dim_cve
+    source_type: table
+    description: Danh mục hợp nhất các mã CVE xuất hiện trong ít nhất một trong ba nguồn KEV, NVD và EPSS của snapshot.
+    grain: Một dòng đại diện cho một mã CVE trong hợp các nguồn.
+    primary_key:
+    - cve_id
+    temporal_scope: source_snapshot
+    default_time_dimension: null
+    time_dimensions: []
+    default_measure: registry_cve_count
+    supported_measures:
+    - registry_cve_count
+    - cve_with_kev_count
+    - cve_with_nvd_count
+    - cve_with_epss_count
+    - cve_all_sources_count
+    supported_dimensions:
+    - cve_id
+    - cve_year
+    - has_kev
+    - has_nvd
+    - has_epss
+    joined_dimensions: []
+    relationships: []
+    counting_rules:
+    - Đếm theo cve_id không trùng.
+    - Sử dụng các cờ nguồn để xác định phạm vi giao và hợp.
+    - Phân biệt CVE trong kho dữ liệu với CVE trên tài sản.
+    coverage:
+      mode: source_union
+      coverage_dimensions:
+      - has_kev
+      - has_nvd
+      - has_epss
+      nullable_semantics: {}
+      zero_requires_control: true
+    limitations:
+    - Không bao phủ mọi CVE từng được công bố trên thế giới.
+    - Không có thông tin trạng thái khắc phục tài sản.
+    - Không dùng cve_year thay cho ngày công bố.
+    retrieval:
+      aliases:
+      - danh mục CVE
+      - CVE hợp nhất
+      - CVE toàn bộ nguồn
+      - CVE registry
+      - unified vulnerability catalog
+      keywords:
+      - CVE
+      - coverage
+      - registry
+      - nguồn dữ liệu
+      - giao nhau
+      - hợp nhất
+      example_queries:
+      - Có bao nhiêu mã CVE trong toàn bộ kho dữ liệu?
+      - Những CVE nào có mặt ở cả ba nguồn?
+      - Có bao nhiêu CVE thuộc KEV nhưng thiếu thông tin NVD?
+      confusable_with:
+      - vulnerabilities
+      - known_exploited
+      - exploit_probability
+      - findings
+    enabled: true

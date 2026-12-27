@@ -1,0 +1,845 @@
+catalog_version: 1.0.0
+contract_version: 1.0.0
+catalog_type: measures
+language: vi
+policies:
+  filter_combination: and
+  distinct_mode: exact
+  raw_sql_allowed: false
+  zero_requires_control: true
+  undefined_ratio: 'null'
+  measure_scope: fact_binding
+measures:
+  finding_count:
+    id: finding_count
+    display_name: Số finding
+    description: Đếm các cặp tài sản và CVE được ghi nhận.
+    unit: finding
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - số finding
+    - số phát hiện
+    - lượt ghi nhận lỗ hổng
+    bindings:
+      findings:
+        aggregation: count_rows
+        filters: []
+        null_policy: not_applicable
+    enabled: true
+  affected_asset_count:
+    id: affected_asset_count
+    display_name: Số tài sản bị ảnh hưởng
+    description: Đếm tài sản không trùng có finding thỏa mãn điều kiện.
+    unit: asset
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - máy bị ảnh hưởng
+    - host có lỗ hổng
+    - số máy dính CVE
+    bindings:
+      findings:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: asset_id
+    enabled: true
+  distinct_cve_count:
+    id: distinct_cve_count
+    display_name: Số mã CVE khác nhau trên tài sản
+    description: Đếm mã CVE không trùng trong các finding được chọn.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - CVE không trùng
+    - mã lỗ hổng khác nhau
+    bindings:
+      findings:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  kev_finding_count:
+    id: kev_finding_count
+    display_name: Số finding thuộc KEV
+    description: Đếm finding có mã CVE thuộc danh mục KEV.
+    unit: finding
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - finding KEV
+    - phát hiện thuộc KEV
+    bindings:
+      findings:
+        aggregation: count_rows
+        filters:
+        - dimension: is_kev
+          operator: eq
+          value: true
+        null_policy: not_applicable
+    enabled: true
+  overdue_finding_count:
+    id: overdue_finding_count
+    display_name: Số finding quá hạn
+    description: Đếm finding có trạng thái quá hạn SLA được xác định là đúng.
+    unit: finding
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - finding quá hạn
+    - quá hạn xử lý
+    - vi phạm hạn khắc phục
+    bindings:
+      findings:
+        aggregation: count_rows
+        filters:
+        - dimension: is_overdue
+          operator: eq
+          value: true
+        null_policy: not_applicable
+    enabled: true
+  unresolved_finding_count:
+    id: unresolved_finding_count
+    display_name: Số finding chưa khắc phục
+    description: Đếm finding đang mở hoặc đang trong quá trình xử lý.
+    unit: finding
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - chưa vá
+    - chưa khắc phục
+    - chưa remediation
+    bindings:
+      findings:
+        aggregation: count_rows
+        filters:
+        - dimension: status
+          operator: in
+          value:
+          - OPEN
+          - IN_PROGRESS
+        null_policy: not_applicable
+    enabled: true
+  unknown_overdue_count:
+    id: unknown_overdue_count
+    display_name: Số finding chưa xác định quá hạn
+    description: Đếm finding thiếu thông tin xác định tình trạng quá hạn.
+    unit: finding
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - thiếu trạng thái SLA
+    - không xác định quá hạn
+    bindings:
+      findings:
+        aggregation: count_rows
+        filters:
+        - dimension: is_overdue
+          operator: is_null
+        null_policy: not_applicable
+    enabled: true
+  avg_cvss_score:
+    id: avg_cvss_score
+    display_name: Điểm CVSS trung bình
+    description: Tính trung bình điểm CVSS trên các bản ghi có điểm hợp lệ. Phạm vi tính phụ thuộc grain của nguồn
+      được chọn.
+    unit: cvss_score
+    result_type: float
+    empty_result: 'null'
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - CVSS trung bình
+    - điểm nghiêm trọng trung bình
+    bindings:
+      findings:
+        aggregation: avg
+        filters: []
+        null_policy: exclude_null_return_null_if_empty
+        column: cvss_score
+        counting_scope: asset_cve_pair
+      vulnerabilities:
+        aggregation: avg
+        filters: []
+        null_policy: exclude_null_return_null_if_empty
+        column: cvss_score
+        counting_scope: nvd_cve
+    enabled: true
+  missing_cvss_count:
+    id: missing_cvss_count
+    display_name: Số bản ghi thiếu CVSS
+    description: Đếm bản ghi không có điểm CVSS theo đúng grain của nguồn.
+    unit: record
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - thiếu CVSS
+    - chưa có điểm CVSS
+    bindings:
+      findings:
+        aggregation: count_rows
+        filters:
+        - dimension: cvss_score
+          operator: is_null
+        null_policy: not_applicable
+        counting_scope: asset_cve_pair
+        unit_override: finding
+      vulnerabilities:
+        aggregation: count_rows
+        filters:
+        - dimension: cvss_score
+          operator: is_null
+        null_policy: not_applicable
+        counting_scope: nvd_cve
+        unit_override: cve
+    enabled: true
+  nvd_cve_count:
+    id: nvd_cve_count
+    display_name: Tổng CVE trong NVD
+    description: Đếm mã CVE không trùng trong các file NVD đã tải, gồm rejected.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - tổng CVE NVD
+    - số bản ghi NVD
+    bindings:
+      vulnerabilities:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  non_rejected_cve_count:
+    id: non_rejected_cve_count
+    display_name: Số CVE không bị rejected
+    description: Đếm CVE không có trạng thái rejected trong dữ liệu NVD.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - CVE chưa bị từ chối
+    - non-rejected CVE
+    bindings:
+      vulnerabilities:
+        aggregation: count_distinct
+        filters:
+        - dimension: is_rejected
+          operator: eq
+          value: false
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  rejected_cve_count:
+    id: rejected_cve_count
+    display_name: Số CVE bị rejected
+    description: Đếm các CVE có trạng thái rejected trong tập NVD.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - CVE rejected
+    - CVE bị từ chối
+    bindings:
+      vulnerabilities:
+        aggregation: count_distinct
+        filters:
+        - dimension: is_rejected
+          operator: eq
+          value: true
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  max_cvss_score:
+    id: max_cvss_score
+    display_name: Điểm CVSS cao nhất
+    description: Lấy điểm CVSS lớn nhất trong các bản ghi có điểm.
+    unit: cvss_score
+    result_type: float
+    empty_result: 'null'
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - CVSS cao nhất
+    - điểm CVSS lớn nhất
+    bindings:
+      vulnerabilities:
+        aggregation: max
+        filters: []
+        null_policy: exclude_null_return_null_if_empty
+        column: cvss_score
+    enabled: true
+  kev_cve_count:
+    id: kev_cve_count
+    display_name: Số CVE thuộc KEV
+    description: Đếm các mã CVE không trùng trong danh mục KEV.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - số CVE KEV
+    - lỗ hổng thuộc danh mục KEV
+    bindings:
+      known_exploited:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  distinct_vendor_count:
+    id: distinct_vendor_count
+    display_name: Số nhà cung cấp khác nhau
+    description: Đếm các giá trị vendor không trùng trong danh mục KEV.
+    unit: vendor
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - số vendor
+    - nhà cung cấp khác nhau
+    bindings:
+      known_exploited:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: vendor
+    enabled: true
+  distinct_product_count:
+    id: distinct_product_count
+    display_name: Số tên sản phẩm khác nhau
+    description: Đếm giá trị product không trùng, không phân biệt nhà cung cấp.
+    unit: product_name
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - số tên sản phẩm
+    - product không trùng
+    bindings:
+      known_exploited:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: product
+    enabled: true
+  epss_cve_count:
+    id: epss_cve_count
+    display_name: Số CVE có điểm EPSS
+    description: Đếm các mã CVE không trùng trong phạm vi ngày tính điểm.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - số CVE có EPSS
+    - CVE được tính EPSS
+    bindings:
+      exploit_probability:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  avg_epss_score:
+    id: avg_epss_score
+    display_name: Điểm EPSS trung bình
+    description: Trung bình xác suất khai thác trong phạm vi ngày đã chọn.
+    unit: probability
+    result_type: float
+    empty_result: 'null'
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - EPSS trung bình
+    - xác suất khai thác trung bình
+    bindings:
+      exploit_probability:
+        aggregation: avg
+        filters: []
+        null_policy: exclude_null_return_null_if_empty
+        column: epss_score
+    enabled: true
+  max_epss_score:
+    id: max_epss_score
+    display_name: Điểm EPSS cao nhất
+    description: Lấy xác suất khai thác lớn nhất trong phạm vi được chọn.
+    unit: probability
+    result_type: float
+    empty_result: 'null'
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - EPSS lớn nhất
+    - xác suất khai thác cao nhất
+    bindings:
+      exploit_probability:
+        aggregation: max
+        filters: []
+        null_policy: exclude_null_return_null_if_empty
+        column: epss_score
+    enabled: true
+  avg_epss_percentile:
+    id: avg_epss_percentile
+    display_name: EPSS percentile trung bình
+    description: Tính trung bình percentile của EPSS, khác với điểm xác suất.
+    unit: percentile
+    result_type: float
+    empty_result: 'null'
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - percentile trung bình
+    - EPSS percentile
+    bindings:
+      exploit_probability:
+        aggregation: avg
+        filters: []
+        null_policy: exclude_null_return_null_if_empty
+        column: percentile
+    enabled: true
+  ticket_count:
+    id: ticket_count
+    display_name: Số ticket
+    description: Đếm ticket không trùng tại trạng thái cuối đã ghi nhận.
+    unit: ticket
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - tổng ticket
+    - số phiếu sự cố
+    bindings:
+      tickets:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: ticket_id
+    enabled: true
+  active_ticket_count:
+    id: active_ticket_count
+    display_name: Số ticket có trạng thái Active
+    description: Đếm ticket có giá trị status chính xác là Active trong trạng thái cuối hoặc snapshot được chọn.
+    unit: ticket
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - ticket Active
+    - ticket có trạng thái Active
+    bindings:
+      tickets:
+        aggregation: count_distinct
+        filters:
+        - dimension: status
+          operator: eq
+          value: Active
+        null_policy: exclude_null
+        column: ticket_id
+        counting_scope: final_recorded_ticket
+      ticket_snapshot:
+        aggregation: count_distinct
+        filters:
+        - dimension: status
+          operator: eq
+          value: Active
+        null_policy: exclude_null
+        column: ticket_id
+        time_scope_policy: single_snapshot_or_group_by_snapshot
+        counting_scope: ticket_at_snapshot
+    enabled: true
+  closed_ticket_count:
+    id: closed_ticket_count
+    display_name: Số ticket đã đóng
+    description: Đếm ticket có status chính xác là Closed trong phạm vi đã chọn.
+    unit: ticket
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - ticket Closed
+    - ticket đã đóng
+    bindings:
+      tickets:
+        aggregation: count_distinct
+        filters:
+        - dimension: status
+          operator: eq
+          value: Closed
+        null_policy: exclude_null
+        column: ticket_id
+        counting_scope: final_recorded_ticket
+      ticket_snapshot:
+        aggregation: count_distinct
+        filters:
+        - dimension: status
+          operator: eq
+          value: Closed
+        null_policy: exclude_null
+        column: ticket_id
+        time_scope_policy: single_snapshot_or_group_by_snapshot
+        counting_scope: ticket_at_snapshot
+    enabled: true
+  reopened_ticket_count:
+    id: reopened_ticket_count
+    display_name: Số ticket từng được mở lại
+    description: Đếm ticket không trùng có số lần mở lại lớn hơn 0.
+    unit: ticket
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - ticket mở lại
+    - ticket từng reopen
+    bindings:
+      tickets:
+        aggregation: count_distinct
+        filters:
+        - dimension: reopen_count
+          operator: gt
+          value: 0
+        null_policy: exclude_null
+        column: ticket_id
+    enabled: true
+  avg_ticket_resolution_hours:
+    id: avg_ticket_resolution_hours
+    display_name: Thời gian xử lý ticket trung bình
+    description: Trung bình thời gian từ opened_at đến resolved_at theo giờ. Loại các bản ghi thiếu mốc thời gian
+      hoặc có thời lượng âm.
+    unit: hour
+    result_type: float
+    empty_result: 'null'
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - thời gian xử lý trung bình
+    - average resolution time
+    bindings:
+      tickets:
+        aggregation: avg_duration_hours
+        filters: []
+        null_policy: exclude_null_return_null_if_empty
+        start_column: opened_at
+        end_column: resolved_at
+        exclude_negative: true
+    enabled: true
+  ticket_event_count:
+    id: ticket_event_count
+    display_name: Số sự kiện cập nhật ticket
+    description: Đếm từng sự kiện cập nhật, một ticket có thể có nhiều sự kiện.
+    unit: event
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - số lượt cập nhật
+    - số sự kiện ticket
+    bindings:
+      ticket_events:
+        aggregation: count_rows
+        filters: []
+        null_policy: not_applicable
+    enabled: true
+  distinct_ticket_count:
+    id: distinct_ticket_count
+    display_name: Số ticket không trùng
+    description: Đếm ticket_id khác nhau trong các bản ghi thỏa mãn điều kiện.
+    unit: ticket
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - ticket duy nhất
+    - ticket không trùng
+    bindings:
+      ticket_events:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: ticket_id
+        counting_scope: tickets_with_matching_events
+      ticket_snapshot:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: ticket_id
+        counting_scope: tickets_across_selected_snapshots
+        time_scope_policy: explicit_snapshot_scope
+    enabled: true
+  snapshot_ticket_count:
+    id: snapshot_ticket_count
+    display_name: Số ticket tại mốc cuối tháng
+    description: Đếm ticket trong một snapshot hoặc theo từng tháng khi truy vấn nhiều snapshot.
+    unit: ticket
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - ticket cuối tháng
+    - số ticket tại thời điểm
+    bindings:
+      ticket_snapshot:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: ticket_id
+        time_scope_policy: single_snapshot_or_group_by_snapshot
+    enabled: true
+  asset_count:
+    id: asset_count
+    display_name: Số tài sản đăng ký
+    description: Đếm toàn bộ tài sản không trùng trong danh mục được chọn.
+    unit: asset
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - tổng tài sản
+    - số máy chủ
+    - số host
+    bindings:
+      assets:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: asset_id
+    enabled: true
+  scanned_asset_count:
+    id: scanned_asset_count
+    display_name: Số tài sản đã quét
+    description: Đếm tài sản có trạng thái COMPLETE và có ngày quét.
+    unit: asset
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - máy đã quét
+    - tài sản đã scan
+    bindings:
+      assets:
+        aggregation: count_distinct
+        filters:
+        - dimension: scan_status
+          operator: eq
+          value: COMPLETE
+        - dimension: last_scan_date
+          operator: is_not_null
+        null_policy: exclude_null
+        column: asset_id
+    enabled: true
+  unscanned_asset_count:
+    id: unscanned_asset_count
+    display_name: Số tài sản chưa quét
+    description: Đếm tài sản có trạng thái NOT_SCANNED và chưa có ngày quét.
+    unit: asset
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - máy chưa quét
+    - tài sản chưa scan
+    bindings:
+      assets:
+        aggregation: count_distinct
+        filters:
+        - dimension: scan_status
+          operator: eq
+          value: NOT_SCANNED
+        - dimension: last_scan_date
+          operator: is_null
+        null_policy: exclude_null
+        column: asset_id
+    enabled: true
+  asset_scan_coverage_rate:
+    id: asset_scan_coverage_rate
+    display_name: Tỷ lệ bao phủ quét tài sản
+    description: Số tài sản đã quét chia cho tổng số tài sản trong phạm vi lọc.
+    unit: ratio
+    result_type: float
+    empty_result: 'null'
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - tỷ lệ scan
+    - scan coverage
+    - tỷ lệ tài sản được quét
+    bindings:
+      assets:
+        aggregation: ratio
+        filters: []
+        null_policy: return_null_if_undefined
+        numerator: scanned_asset_count
+        denominator: asset_count
+        zero_denominator: 'null'
+    enabled: true
+  business_unit_count:
+    id: business_unit_count
+    display_name: Số đơn vị
+    description: Đếm mã đơn vị sở hữu không trùng trong danh mục.
+    unit: business_unit
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - số đơn vị
+    - số PnL
+    bindings:
+      business_units:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: pnl_id
+    enabled: true
+  registry_cve_count:
+    id: registry_cve_count
+    display_name: Số CVE hợp nhất
+    description: Đếm mã CVE không trùng trong hợp các nguồn dữ liệu.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - tổng CVE trong kho
+    - CVE hợp nhất
+    bindings:
+      cve_registry:
+        aggregation: count_distinct
+        filters: []
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  cve_with_kev_count:
+    id: cve_with_kev_count
+    display_name: Số CVE có trong KEV
+    description: Đếm CVE hợp nhất có cờ nguồn KEV.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - CVE có KEV
+    - CVE xuất hiện trong KEV
+    bindings:
+      cve_registry:
+        aggregation: count_distinct
+        filters:
+        - dimension: has_kev
+          operator: eq
+          value: true
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  cve_with_nvd_count:
+    id: cve_with_nvd_count
+    display_name: Số CVE có trong NVD
+    description: Đếm CVE hợp nhất có cờ nguồn NVD.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - CVE có NVD
+    - CVE có thông tin NVD
+    bindings:
+      cve_registry:
+        aggregation: count_distinct
+        filters:
+        - dimension: has_nvd
+          operator: eq
+          value: true
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  cve_with_epss_count:
+    id: cve_with_epss_count
+    display_name: Số CVE có trong EPSS
+    description: Đếm CVE hợp nhất có cờ nguồn EPSS.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: false
+    zero_requires_control: true
+    aliases:
+    - CVE có EPSS
+    - CVE có điểm khai thác
+    bindings:
+      cve_registry:
+        aggregation: count_distinct
+        filters:
+        - dimension: has_epss
+          operator: eq
+          value: true
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true
+  cve_all_sources_count:
+    id: cve_all_sources_count
+    display_name: Số CVE xuất hiện ở cả ba nguồn
+    description: Đếm CVE đồng thời xuất hiện trong KEV, NVD và EPSS.
+    unit: cve
+    result_type: integer
+    empty_result: zero
+    coverage_sensitive: true
+    zero_requires_control: true
+    aliases:
+    - CVE đủ ba nguồn
+    - giao của KEV NVD EPSS
+    bindings:
+      cve_registry:
+        aggregation: count_distinct
+        filters:
+        - dimension: has_kev
+          operator: eq
+          value: true
+        - dimension: has_nvd
+          operator: eq
+          value: true
+        - dimension: has_epss
+          operator: eq
+          value: true
+        null_policy: exclude_null
+        column: cve_id
+    enabled: true

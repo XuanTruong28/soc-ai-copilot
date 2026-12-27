@@ -1,0 +1,108 @@
+# ============================================================
+# SOC AI COPILOT - DATA WAREHOUSE
+# Local development environment
+# ============================================================
+
+services:
+
+  clickhouse:
+
+    image: ${CLICKHOUSE_IMAGE:?CLICKHOUSE_IMAGE is required}
+
+    pull_policy: never
+
+    container_name: soc-clickhouse
+
+    restart: unless-stopped
+
+    # --------------------------------------------------------
+    # Local network access only
+    # --------------------------------------------------------
+
+    ports:
+      - "127.0.0.1:${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+      - "127.0.0.1:${CLICKHOUSE_NATIVE_PORT:-9000}:9000"
+
+    # --------------------------------------------------------
+    # Database initialization
+    # --------------------------------------------------------
+
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DATABASE:-soc_warehouse}
+      CLICKHOUSE_USER: ${CLICKHOUSE_ADMIN_USER:?Admin user required}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_ADMIN_PASSWORD:?Admin password required}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+      TZ: UTC
+
+    # --------------------------------------------------------
+    # Persistent storage
+    # --------------------------------------------------------
+
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+
+    # --------------------------------------------------------
+    # Resource limits
+    # --------------------------------------------------------
+
+    mem_limit: 4g
+    cpus: 4.0
+
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+    # --------------------------------------------------------
+    # Health check
+    # --------------------------------------------------------
+
+    healthcheck:
+      test:
+        - CMD
+        - /usr/bin/clickhouse
+        - client
+        - --user
+        - ${CLICKHOUSE_ADMIN_USER}
+        - --database
+        - ${CLICKHOUSE_DATABASE}
+        - --query
+        - SELECT 1
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    networks:
+      - soc_network
+
+
+# ============================================================
+# PERSISTENT VOLUMES
+# ============================================================
+
+volumes:
+
+  clickhouse_data:
+    name: soc_clickhouse_data
+
+  clickhouse_logs:
+    name: soc_clickhouse_logs
+
+
+# ============================================================
+# NETWORK
+# ============================================================
+
+networks:
+
+  soc_network:
+    name: soc_ai_network
+    driver: bridge

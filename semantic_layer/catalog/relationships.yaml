@@ -1,0 +1,419 @@
+catalog_version: 1.0.0
+contract_version: 1.0.0
+catalog_type: relationships
+language: vi
+database: soc_warehouse
+join_policy:
+  default_join_type: left
+  allowed_cardinalities:
+  - many_to_one
+  - one_to_one
+  max_join_depth: 2
+  require_declared_path: true
+  require_approved_projection: true
+  allow_reverse_join: false
+  allow_cross_join: false
+  allow_arbitrary_sql: false
+  allow_automatic_fact_join: false
+  allow_joined_measures: false
+  allow_fanout: false
+  preserve_source_grain: true
+  preserve_unmatched_nulls: true
+  unmatched_detection: explicit_match_marker
+  require_target_uniqueness: true
+  historical_leakage_guard: true
+  zero_requires_coverage_check: true
+relationships:
+  findings_to_assets:
+    id: findings_to_assets
+    display_name: Tài sản ghi nhận phát hiện
+    description: Bổ sung thông tin tài sản cho từng phát hiện.
+    from_fact: findings
+    to_fact: assets
+    from_column: asset_id
+    to_column: asset_id
+    cardinality: many_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: false
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: snapshot_aligned
+    historical_leakage_guard: false
+    projection_policy: declared_dimensions_only
+    allow_target_measures: false
+    allowed_dimensions:
+    - asset_criticality
+    - asset_type
+    - environment
+    - hostname
+    - pnl_id
+    - scan_status
+    allowed_paths:
+    - root_fact: findings
+      dimension: asset_criticality
+      source_fact: assets
+      column: asset_criticality
+      path:
+      - findings_to_assets
+    - root_fact: findings
+      dimension: asset_type
+      source_fact: assets
+      column: asset_type
+      path:
+      - findings_to_assets
+    - root_fact: findings
+      dimension: environment
+      source_fact: assets
+      column: environment
+      path:
+      - findings_to_assets
+    - root_fact: findings
+      dimension: hostname
+      source_fact: assets
+      column: hostname
+      path:
+      - findings_to_assets
+    - root_fact: findings
+      dimension: pnl_id
+      source_fact: assets
+      column: pnl_id
+      path:
+      - findings_to_assets
+    - root_fact: findings
+      dimension: pnl_name
+      source_fact: business_units
+      column: pnl_name
+      path:
+      - findings_to_assets
+      - assets_to_business_units
+    - root_fact: findings
+      dimension: scan_status
+      source_fact: assets
+      column: scan_status
+      path:
+      - findings_to_assets
+    counting_warning: Một tài sản có thể có nhiều CVE. Đếm tài sản phải dùng distinct asset_id.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: false
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true
+  assets_to_business_units:
+    id: assets_to_business_units
+    display_name: Đơn vị sở hữu tài sản
+    description: Xác định đơn vị sở hữu của từng tài sản.
+    from_fact: assets
+    to_fact: business_units
+    from_column: pnl_id
+    to_column: pnl_id
+    cardinality: many_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: false
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: snapshot_aligned
+    historical_leakage_guard: false
+    projection_policy: declared_dimensions_only
+    allow_target_measures: false
+    allowed_dimensions:
+    - pnl_name
+    allowed_paths:
+    - root_fact: assets
+      dimension: pnl_name
+      source_fact: business_units
+      column: pnl_name
+      path:
+      - assets_to_business_units
+    - root_fact: findings
+      dimension: pnl_name
+      source_fact: business_units
+      column: pnl_name
+      path:
+      - findings_to_assets
+      - assets_to_business_units
+    counting_warning: Một đơn vị có thể sở hữu nhiều tài sản.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: false
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true
+  findings_to_cve_registry:
+    id: findings_to_cve_registry
+    display_name: Mã CVE của phát hiện
+    description: Đối chiếu phạm vi bao phủ của các nguồn CVE.
+    from_fact: findings
+    to_fact: cve_registry
+    from_column: cve_id
+    to_column: cve_id
+    cardinality: many_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: false
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: frozen_snapshot
+    historical_leakage_guard: false
+    projection_policy: declared_dimensions_only
+    allow_target_measures: false
+    allowed_dimensions: []
+    allowed_paths: []
+    counting_warning: Một CVE có thể xuất hiện trên nhiều tài sản.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: false
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true
+  vulnerabilities_to_cve_registry:
+    id: vulnerabilities_to_cve_registry
+    display_name: CVE từ NVD
+    description: Đối chiếu CVE của NVD với danh mục CVE hợp nhất.
+    from_fact: vulnerabilities
+    to_fact: cve_registry
+    from_column: cve_id
+    to_column: cve_id
+    cardinality: one_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: true
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: frozen_snapshot
+    historical_leakage_guard: false
+    projection_policy: declared_dimensions_only
+    allow_target_measures: false
+    allowed_dimensions:
+    - has_epss
+    - has_kev
+    allowed_paths:
+    - root_fact: vulnerabilities
+      dimension: has_epss
+      source_fact: cve_registry
+      column: has_epss
+      path:
+      - vulnerabilities_to_cve_registry
+    - root_fact: vulnerabilities
+      dimension: has_kev
+      source_fact: cve_registry
+      column: has_kev
+      path:
+      - vulnerabilities_to_cve_registry
+    counting_warning: CVE có trong NVD chưa chắc có trong KEV hoặc EPSS.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: true
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true
+  known_exploited_to_cve_registry:
+    id: known_exploited_to_cve_registry
+    display_name: CVE trong danh mục KEV
+    description: Đối chiếu CVE thuộc KEV với danh mục hợp nhất.
+    from_fact: known_exploited
+    to_fact: cve_registry
+    from_column: cve_id
+    to_column: cve_id
+    cardinality: one_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: true
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: frozen_snapshot
+    historical_leakage_guard: false
+    projection_policy: declared_dimensions_only
+    allow_target_measures: false
+    allowed_dimensions:
+    - has_epss
+    - has_nvd
+    allowed_paths:
+    - root_fact: known_exploited
+      dimension: has_epss
+      source_fact: cve_registry
+      column: has_epss
+      path:
+      - known_exploited_to_cve_registry
+    - root_fact: known_exploited
+      dimension: has_nvd
+      source_fact: cve_registry
+      column: has_nvd
+      path:
+      - known_exploited_to_cve_registry
+    counting_warning: CVE thuộc KEV có thể nằm ngoài phạm vi NVD đã tải.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: true
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true
+  exploit_probability_to_cve_registry:
+    id: exploit_probability_to_cve_registry
+    display_name: Điểm EPSS của CVE
+    description: Đối chiếu điểm EPSS theo ngày với danh mục CVE.
+    from_fact: exploit_probability
+    to_fact: cve_registry
+    from_column: cve_id
+    to_column: cve_id
+    cardinality: many_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: false
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: score_date_scoped
+    historical_leakage_guard: false
+    projection_policy: declared_dimensions_only
+    allow_target_measures: false
+    allowed_dimensions:
+    - has_kev
+    - has_nvd
+    allowed_paths:
+    - root_fact: exploit_probability
+      dimension: has_kev
+      source_fact: cve_registry
+      column: has_kev
+      path:
+      - exploit_probability_to_cve_registry
+    - root_fact: exploit_probability
+      dimension: has_nvd
+      source_fact: cve_registry
+      column: has_nvd
+      path:
+      - exploit_probability_to_cve_registry
+    counting_warning: Một CVE có thể có nhiều ngày tính điểm khi mở rộng dữ liệu.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: false
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true
+  ticket_events_to_tickets:
+    id: ticket_events_to_tickets
+    display_name: Sự kiện thuộc ticket
+    description: Liên kết sự kiện cập nhật với định danh ticket.
+    from_fact: ticket_events
+    to_fact: tickets
+    from_column: ticket_id
+    to_column: ticket_id
+    cardinality: many_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: false
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: historical_to_final_restricted
+    historical_leakage_guard: true
+    projection_policy: identity_only
+    allow_target_measures: false
+    allowed_dimensions: []
+    allowed_paths: []
+    counting_warning: Không dùng trạng thái cuối cùng để diễn giải trạng thái tại thời điểm sự kiện.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: false
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true
+  ticket_snapshot_to_tickets:
+    id: ticket_snapshot_to_tickets
+    display_name: Ảnh chụp ticket cuối tháng
+    description: Liên kết ticket tại cuối tháng với định danh ticket.
+    from_fact: ticket_snapshot
+    to_fact: tickets
+    from_column: ticket_id
+    to_column: ticket_id
+    cardinality: many_to_one
+    join_type: left
+    direction: forward_only
+    enabled: true
+    automatic_join: false
+    allow_reverse: false
+    allow_fanout: false
+    preserve_source_grain: true
+    target_key_unique: true
+    source_key_unique: false
+    require_non_null_keys: true
+    require_full_key_coverage: true
+    null_policy: preserve_unmatched_as_null
+    unmatched_policy: flag_coverage_gap
+    temporal_policy: historical_to_final_restricted
+    historical_leakage_guard: true
+    projection_policy: identity_only
+    allow_target_measures: false
+    allowed_dimensions: []
+    allowed_paths: []
+    counting_warning: Không dùng dữ liệu tương lai để trả lời câu hỏi lịch sử.
+    validation:
+      check_key_types: true
+      check_target_uniqueness: true
+      check_source_uniqueness: false
+      check_orphan_keys: true
+      check_row_preservation: true
+      check_fanout: true

@@ -1,0 +1,4226 @@
+catalog_version: 1.0.0
+contract_version: 1.0.0
+catalog_type: dimensions
+language: vi
+policies:
+  binding_scope: fact_and_dimension
+  unknown_enum_value: reject
+  ambiguous_value: require_clarification
+  null_equality: reject
+  null_operators:
+  - is_null
+  - is_not_null
+  time_interval: half_open
+  timezone: UTC
+  value_normalization: unicode_nfkc_casefold
+  implicit_sql_expressions: false
+dimensions:
+  active:
+    id: active
+    display_name: Cờ hoạt động của ticket
+    aliases:
+    - cờ active
+    - active flag
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: active
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ hoạt động của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+      ticket_events:
+        source_fact: ticket_events
+        column: active
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ hoạt động của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: active
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ hoạt động của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+    enabled: true
+  asset_criticality:
+    id: asset_criticality
+    display_name: Mức độ quan trọng của tài sản
+    aliases:
+    - độ quan trọng tài sản
+    - mức quan trọng máy
+    bindings:
+      assets:
+        source_fact: assets
+        column: asset_criticality
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức quan trọng nghiệp vụ của tài sản.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - CRITICAL
+        - HIGH
+        - MEDIUM
+        - LOW
+        value_aliases:
+          CRITICAL:
+          - critical
+          - tối quan trọng
+          HIGH:
+          - high
+          - cao
+          MEDIUM:
+          - medium
+          - trung bình
+          LOW:
+          - low
+          - thấp
+      findings:
+        source_fact: assets
+        column: asset_criticality
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức quan trọng nghiệp vụ của tài sản.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - CRITICAL
+        - HIGH
+        - MEDIUM
+        - LOW
+        value_aliases:
+          CRITICAL:
+          - critical
+          - tối quan trọng
+          HIGH:
+          - high
+          - cao
+          MEDIUM:
+          - medium
+          - trung bình
+          LOW:
+          - low
+          - thấp
+        join_path:
+        - findings_to_assets
+    enabled: true
+  asset_id:
+    id: asset_id
+    display_name: Mã tài sản
+    aliases:
+    - mã máy
+    - mã tài sản
+    - host ID
+    bindings:
+      findings:
+        source_fact: findings
+        column: asset_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã tài sản
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+      assets:
+        source_fact: assets
+        column: asset_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã tài sản
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  asset_type:
+    id: asset_type
+    display_name: Loại tài sản
+    aliases:
+    - loại máy
+    - loại tài sản
+    bindings:
+      assets:
+        source_fact: assets
+        column: asset_type
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Loại tài sản
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - SERVER
+        value_aliases:
+          SERVER:
+          - server
+          - máy chủ
+      findings:
+        source_fact: assets
+        column: asset_type
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Loại tài sản
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - SERVER
+        value_aliases:
+          SERVER:
+          - server
+          - máy chủ
+        join_path:
+        - findings_to_assets
+    enabled: true
+  assigned_to:
+    id: assigned_to
+    display_name: Người được phân công
+    aliases:
+    - người xử lý
+    - người phụ trách
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: assigned_to
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Người được phân công
+        filterable: true
+        groupable: false
+        selectable: false
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_events:
+        source_fact: ticket_events
+        column: assigned_to
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Người được phân công
+        filterable: true
+        groupable: false
+        selectable: false
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: assigned_to
+        source_kind: local
+        logical_type: string
+        clickhouse_type: Nullable(String)
+        nullable: true
+        low_cardinality: false
+        description: Người được phân công
+        filterable: true
+        groupable: false
+        selectable: false
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  assignment_group:
+    id: assignment_group
+    display_name: Nhóm được phân công
+    aliases:
+    - nhóm phụ trách
+    - nhóm xử lý
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: assignment_group
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Nhóm được phân công
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_events:
+        source_fact: ticket_events
+        column: assignment_group
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Nhóm được phân công
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: assignment_group
+        source_kind: local
+        logical_type: string
+        clickhouse_type: Nullable(String)
+        nullable: true
+        low_cardinality: false
+        description: Nhóm được phân công
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  category:
+    id: category
+    display_name: Nhóm sự cố
+    aliases:
+    - phân loại
+    - nhóm sự cố
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: category
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Nhóm sự cố
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_events:
+        source_fact: ticket_events
+        column: category
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Nhóm sự cố
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: category
+        source_kind: local
+        logical_type: string
+        clickhouse_type: Nullable(String)
+        nullable: true
+        low_cardinality: false
+        description: Nhóm sự cố
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  closed_at:
+    id: closed_at
+    display_name: Thời điểm đóng ticket
+    aliases:
+    - ngày đóng
+    - thời điểm đóng
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: closed_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm đóng ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+      ticket_events:
+        source_fact: ticket_events
+        column: closed_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm đóng ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+    enabled: true
+  closed_code:
+    id: closed_code
+    display_name: Mã nguyên nhân đóng ticket
+    aliases:
+    - mã đóng ticket
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: closed_code
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Mã nguyên nhân đóng ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_events:
+        source_fact: ticket_events
+        column: closed_code
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Mã nguyên nhân đóng ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  cve_id:
+    id: cve_id
+    display_name: Mã định danh lỗ hổng CVE
+    aliases:
+    - CVE
+    - mã CVE
+    - mã lỗ hổng
+    bindings:
+      findings:
+        source_fact: findings
+        column: cve_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã định danh lỗ hổng CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        pattern: ^CVE-[0-9]{4}-[0-9]{4,}$
+        normalization: uppercase
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: cve_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã định danh lỗ hổng CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        pattern: ^CVE-[0-9]{4}-[0-9]{4,}$
+        normalization: uppercase
+      known_exploited:
+        source_fact: known_exploited
+        column: cve_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã định danh lỗ hổng CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        pattern: ^CVE-[0-9]{4}-[0-9]{4,}$
+        normalization: uppercase
+      exploit_probability:
+        source_fact: exploit_probability
+        column: cve_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã định danh lỗ hổng CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        pattern: ^CVE-[0-9]{4}-[0-9]{4,}$
+        normalization: uppercase
+      cve_registry:
+        source_fact: cve_registry
+        column: cve_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã định danh lỗ hổng CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        pattern: ^CVE-[0-9]{4}-[0-9]{4,}$
+        normalization: uppercase
+    enabled: true
+  cve_year:
+    id: cve_year
+    display_name: Năm trong mã CVE
+    aliases:
+    - năm CVE
+    - CVE year
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: cve_year
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Năm trong mã CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 1999
+          max: 9999
+      cve_registry:
+        source_fact: cve_registry
+        column: cve_year
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Năm trong mã CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 1999
+          max: 9999
+    enabled: true
+  cvss_score:
+    id: cvss_score
+    display_name: Điểm nghiêm trọng CVSS
+    aliases:
+    - CVSS
+    - điểm CVSS
+    bindings:
+      findings:
+        source_fact: findings
+        column: cvss_score
+        source_kind: local
+        logical_type: float
+        clickhouse_type: Nullable(Float64)
+        nullable: true
+        low_cardinality: false
+        description: Điểm nghiêm trọng CVSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+        bounds:
+          min: 0
+          max: 10
+        null_meaning: unknown_score
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: cvss_score
+        source_kind: local
+        logical_type: float
+        clickhouse_type: Nullable(Float64)
+        nullable: true
+        low_cardinality: false
+        description: Điểm nghiêm trọng CVSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+        bounds:
+          min: 0
+          max: 10
+        null_meaning: unknown_score
+    enabled: true
+  cvss_source:
+    id: cvss_source
+    display_name: Nguồn cung cấp CVSS
+    aliases:
+    - nguồn CVSS
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: cvss_source
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Nguồn cung cấp CVSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  cvss_vector:
+    id: cvss_vector
+    display_name: Vector đánh giá CVSS
+    aliases:
+    - vector CVSS
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: cvss_vector
+        source_kind: local
+        logical_type: string
+        clickhouse_type: Nullable(String)
+        nullable: true
+        low_cardinality: false
+        description: Vector đánh giá CVSS
+        filterable: true
+        groupable: false
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  cvss_version:
+    id: cvss_version
+    display_name: Phiên bản CVSS
+    aliases:
+    - phiên bản CVSS
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: cvss_version
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Phiên bản CVSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - is_null
+        - is_not_null
+        value_mode: enum
+        null_policy: preserve_unknown
+        allowed_values:
+        - '3.0'
+        - '3.1'
+        - '4.0'
+        value_aliases:
+          '3.0':
+          - cvss 3.0
+          - cvss v3.0
+          '3.1':
+          - cvss 3.1
+          - cvss v3.1
+          '4.0':
+          - cvss 4.0
+          - cvss v4.0
+    enabled: true
+  cwes:
+    id: cwes
+    display_name: Nhóm điểm yếu CWE
+    aliases:
+    - CWE
+    - loại lỗi
+    - điểm yếu
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: cwes
+        source_kind: local
+        logical_type: string
+        clickhouse_type: Nullable(String)
+        nullable: true
+        low_cardinality: false
+        description: Nhóm điểm yếu CWE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      known_exploited:
+        source_fact: known_exploited
+        column: cwes
+        source_kind: local
+        logical_type: string
+        clickhouse_type: Nullable(String)
+        nullable: true
+        low_cardinality: false
+        description: Nhóm điểm yếu CWE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  date_added:
+    id: date_added
+    display_name: Ngày được thêm vào KEV
+    aliases:
+    - ngày thêm KEV
+    - ngày vào KEV
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: date_added
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Ngày được thêm vào KEV
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+    enabled: true
+  description:
+    id: description
+    display_name: Mô tả lỗ hổng
+    aliases:
+    - mô tả
+    - nội dung lỗ hổng
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: description
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mô tả lỗ hổng
+        filterable: true
+        groupable: false
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+      known_exploited:
+        source_fact: known_exploited
+        column: description
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mô tả lỗ hổng
+        filterable: true
+        groupable: false
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  detected_at:
+    id: detected_at
+    display_name: Ngày phát hiện lỗ hổng
+    aliases:
+    - ngày phát hiện
+    - thời điểm phát hiện
+    bindings:
+      findings:
+        source_fact: findings
+        column: detected_at
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Ngày phát hiện lỗ hổng
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+    enabled: true
+  due_date:
+    id: due_date
+    display_name: Hạn xử lý
+    aliases:
+    - deadline
+    - hạn xử lý
+    - hạn khắc phục
+    bindings:
+      findings:
+        source_fact: findings
+        column: due_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Nullable(Date)
+        nullable: true
+        low_cardinality: false
+        description: Hạn khắc phục theo SLA của finding trên tài sản.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - is_null
+        - is_not_null
+        value_mode: temporal
+        null_policy: preserve_unknown
+        range_end: exclusive
+        format: YYYY-MM-DD
+      known_exploited:
+        source_fact: known_exploited
+        column: due_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Hạn xử lý do CISA công bố trong danh mục KEV.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+    enabled: true
+  environment:
+    id: environment
+    display_name: Môi trường triển khai
+    aliases:
+    - môi trường
+    - deployment environment
+    bindings:
+      assets:
+        source_fact: assets
+        column: environment
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Môi trường triển khai
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - PRODUCTION
+        - DEVELOPMENT
+        - TESTING
+        - STAGING
+        value_aliases:
+          PRODUCTION:
+          - prod
+          - production
+          - môi trường thật
+          - vận hành
+          DEVELOPMENT:
+          - dev
+          - development
+          - phát triển
+          TESTING:
+          - test
+          - testing
+          - kiểm thử
+          STAGING:
+          - stage
+          - staging
+          - tiền sản xuất
+      findings:
+        source_fact: assets
+        column: environment
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Môi trường triển khai
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - PRODUCTION
+        - DEVELOPMENT
+        - TESTING
+        - STAGING
+        value_aliases:
+          PRODUCTION:
+          - prod
+          - production
+          - môi trường thật
+          - vận hành
+          DEVELOPMENT:
+          - dev
+          - development
+          - phát triển
+          TESTING:
+          - test
+          - testing
+          - kiểm thử
+          STAGING:
+          - stage
+          - staging
+          - tiền sản xuất
+        join_path:
+        - findings_to_assets
+    enabled: true
+  epss_score:
+    id: epss_score
+    display_name: Xác suất khai thác EPSS
+    aliases:
+    - EPSS
+    - xác suất khai thác
+    bindings:
+      exploit_probability:
+        source_fact: exploit_probability
+        column: epss_score
+        source_kind: local
+        logical_type: float
+        clickhouse_type: Float64
+        nullable: false
+        low_cardinality: false
+        description: Xác suất khai thác EPSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+          max: 1
+    enabled: true
+  event_id:
+    id: event_id
+    display_name: Mã sự kiện cập nhật ticket
+    aliases:
+    - mã sự kiện
+    - event ID
+    bindings:
+      ticket_events:
+        source_fact: ticket_events
+        column: event_id
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Mã sự kiện cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: event_id
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Mã sự kiện cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  finding_id:
+    id: finding_id
+    display_name: Mã phát hiện lỗ hổng
+    aliases:
+    - mã finding
+    - mã phát hiện
+    bindings:
+      findings:
+        source_fact: findings
+        column: finding_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã phát hiện lỗ hổng
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  forensic_triage:
+    id: forensic_triage
+    display_name: Thông tin điều tra và xử lý ban đầu
+    aliases:
+    - forensic
+    - điều tra ban đầu
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: forensic_triage
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Thông tin điều tra và xử lý ban đầu
+        filterable: true
+        groupable: false
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  has_epss:
+    id: has_epss
+    display_name: Có trong dữ liệu EPSS
+    aliases:
+    - có dữ liệu EPSS
+    bindings:
+      cve_registry:
+        source_fact: cve_registry
+        column: has_epss
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong dữ liệu EPSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+      vulnerabilities:
+        source_fact: cve_registry
+        column: has_epss
+        source_kind: joined
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong dữ liệu EPSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+        join_path:
+        - vulnerabilities_to_cve_registry
+      known_exploited:
+        source_fact: cve_registry
+        column: has_epss
+        source_kind: joined
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong dữ liệu EPSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+        join_path:
+        - known_exploited_to_cve_registry
+    enabled: true
+  has_kev:
+    id: has_kev
+    display_name: Có trong danh mục KEV
+    aliases:
+    - có nguồn KEV
+    - thuộc KEV
+    bindings:
+      cve_registry:
+        source_fact: cve_registry
+        column: has_kev
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong danh mục KEV
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+      vulnerabilities:
+        source_fact: cve_registry
+        column: has_kev
+        source_kind: joined
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong danh mục KEV
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+        join_path:
+        - vulnerabilities_to_cve_registry
+      exploit_probability:
+        source_fact: cve_registry
+        column: has_kev
+        source_kind: joined
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong danh mục KEV
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+        join_path:
+        - exploit_probability_to_cve_registry
+    enabled: true
+  has_nvd:
+    id: has_nvd
+    display_name: Có trong nguồn NVD đã tải
+    aliases:
+    - có dữ liệu NVD
+    - thuộc NVD
+    bindings:
+      cve_registry:
+        source_fact: cve_registry
+        column: has_nvd
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong nguồn NVD đã tải
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+      known_exploited:
+        source_fact: cve_registry
+        column: has_nvd
+        source_kind: joined
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong nguồn NVD đã tải
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+        join_path:
+        - known_exploited_to_cve_registry
+      exploit_probability:
+        source_fact: cve_registry
+        column: has_nvd
+        source_kind: joined
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Có trong nguồn NVD đã tải
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+        join_path:
+        - exploit_probability_to_cve_registry
+    enabled: true
+  hostname:
+    id: hostname
+    display_name: Tên máy chủ
+    aliases:
+    - tên máy
+    - tên host
+    - server name
+    bindings:
+      assets:
+        source_fact: assets
+        column: hostname
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Tên máy chủ
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+      findings:
+        source_fact: assets
+        column: hostname
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Tên máy chủ
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+        join_path:
+        - findings_to_assets
+    enabled: true
+  impact:
+    id: impact
+    display_name: Mức ảnh hưởng của ticket
+    aliases:
+    - ảnh hưởng
+    - mức ảnh hưởng
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: impact
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức ảnh hưởng của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - High
+        - 2 - Medium
+        - 3 - Low
+        value_aliases:
+          1 - High:
+          - high
+          - cao
+          - mức 1
+          2 - Medium:
+          - medium
+          - trung bình
+          - mức 2
+          3 - Low:
+          - low
+          - thấp
+          - mức 3
+      ticket_events:
+        source_fact: ticket_events
+        column: impact
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức ảnh hưởng của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - High
+        - 2 - Medium
+        - 3 - Low
+        value_aliases:
+          1 - High:
+          - high
+          - cao
+          - mức 1
+          2 - Medium:
+          - medium
+          - trung bình
+          - mức 2
+          3 - Low:
+          - low
+          - thấp
+          - mức 3
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: impact
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mức ảnh hưởng của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - High
+        - 2 - Medium
+        - 3 - Low
+        value_aliases:
+          1 - High:
+          - high
+          - cao
+          - mức 1
+          2 - Medium:
+          - medium
+          - trung bình
+          - mức 2
+          3 - Low:
+          - low
+          - thấp
+          - mức 3
+    enabled: true
+  is_kev:
+    id: is_kev
+    display_name: CVE thuộc danh mục KEV
+    aliases:
+    - thuộc KEV
+    - đã bị khai thác
+    - known exploited
+    bindings:
+      findings:
+        source_fact: findings
+        column: is_kev
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: CVE thuộc danh mục KEV
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          - thuộc kev
+          - đã bị khai thác
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+          - không thuộc kev
+    enabled: true
+  is_overdue:
+    id: is_overdue
+    display_name: Trạng thái quá hạn xử lý
+    aliases:
+    - quá hạn
+    - trễ hạn
+    - overdue
+    bindings:
+      findings:
+        source_fact: findings
+        column: is_overdue
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Nullable(Bool)
+        nullable: true
+        low_cardinality: false
+        description: Trạng thái quá hạn xử lý
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - is_null
+        - is_not_null
+        value_mode: boolean
+        null_policy: preserve_unknown
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          - quá hạn
+          - trễ hạn
+          - overdue
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+          - chưa quá hạn
+          - không quá hạn
+        null_meaning: unknown_overdue_status
+    enabled: true
+  is_rejected:
+    id: is_rejected
+    display_name: CVE có bị từ chối hay không
+    aliases:
+    - bị từ chối
+    - rejected CVE
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: is_rejected
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: CVE có bị từ chối hay không
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          - rejected
+          - bị từ chối
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+          - không bị từ chối
+    enabled: true
+  is_synthetic:
+    id: is_synthetic
+    display_name: Cờ dữ liệu giả lập
+    aliases:
+    - dữ liệu giả lập
+    bindings:
+      findings:
+        source_fact: findings
+        column: is_synthetic
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ dữ liệu giả lập
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+      assets:
+        source_fact: assets
+        column: is_synthetic
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ dữ liệu giả lập
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+      business_units:
+        source_fact: business_units
+        column: is_synthetic
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ dữ liệu giả lập
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+    enabled: true
+  last_modified_at:
+    id: last_modified_at
+    display_name: Thời điểm cập nhật CVE
+    aliases:
+    - ngày sửa đổi NVD
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: last_modified_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm cập nhật CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+    enabled: true
+  last_scan_date:
+    id: last_scan_date
+    display_name: Ngày quét gần nhất
+    aliases:
+    - lần quét cuối
+    - ngày scan gần nhất
+    bindings:
+      assets:
+        source_fact: assets
+        column: last_scan_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Nullable(Date)
+        nullable: true
+        low_cardinality: false
+        description: Ngày quét gần nhất
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - is_null
+        - is_not_null
+        value_mode: temporal
+        null_policy: preserve_unknown
+        range_end: exclusive
+        format: YYYY-MM-DD
+    enabled: true
+  latest_event_id:
+    id: latest_event_id
+    display_name: Mã sự kiện cuối của ticket
+    aliases:
+    - sự kiện cuối
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: latest_event_id
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Mã sự kiện cuối của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  made_sla:
+    id: made_sla
+    display_name: Cờ đáp ứng SLA của ticket
+    aliases:
+    - đạt SLA
+    - đáp ứng SLA
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: made_sla
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ đáp ứng SLA của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          - đạt sla
+          - đáp ứng sla
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+          - không đạt sla
+          - vi phạm sla
+      ticket_events:
+        source_fact: ticket_events
+        column: made_sla
+        source_kind: local
+        logical_type: boolean
+        clickhouse_type: Bool
+        nullable: false
+        low_cardinality: false
+        description: Cờ đáp ứng SLA của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        value_mode: boolean
+        null_policy: not_nullable
+        value_aliases:
+          'true':
+          - 'true'
+          - có
+          - đúng
+          - 'yes'
+          - đạt sla
+          - đáp ứng sla
+          'false':
+          - 'false'
+          - không
+          - sai
+          - 'no'
+          - không đạt sla
+          - vi phạm sla
+    enabled: true
+  model_version:
+    id: model_version
+    display_name: Phiên bản mô hình EPSS
+    aliases:
+    - phiên bản model
+    bindings:
+      exploit_probability:
+        source_fact: exploit_probability
+        column: model_version
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Phiên bản mô hình EPSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  notes:
+    id: notes
+    display_name: Ghi chú
+    aliases:
+    - ghi chú
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: notes
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Ghi chú
+        filterable: true
+        groupable: false
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  opened_at:
+    id: opened_at
+    display_name: Thời điểm mở ticket
+    aliases:
+    - ngày mở
+    - ngày tạo ticket
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: opened_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm mở ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+      ticket_events:
+        source_fact: ticket_events
+        column: opened_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm mở ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: opened_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm mở ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+    enabled: true
+  percentile:
+    id: percentile
+    display_name: Thứ hạng percentile EPSS
+    aliases:
+    - EPSS percentile
+    - phân vị
+    bindings:
+      exploit_probability:
+        source_fact: exploit_probability
+        column: percentile
+        source_kind: local
+        logical_type: float
+        clickhouse_type: Float64
+        nullable: false
+        low_cardinality: false
+        description: Thứ hạng percentile EPSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+          max: 1
+    enabled: true
+  pnl_id:
+    id: pnl_id
+    display_name: Mã đơn vị sở hữu
+    aliases:
+    - đơn vị
+    - mã PnL
+    - business unit ID
+    bindings:
+      assets:
+        source_fact: assets
+        column: pnl_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã đơn vị sở hữu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+      business_units:
+        source_fact: business_units
+        column: pnl_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã đơn vị sở hữu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+      findings:
+        source_fact: assets
+        column: pnl_id
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã đơn vị sở hữu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        join_path:
+        - findings_to_assets
+    enabled: true
+  pnl_name:
+    id: pnl_name
+    display_name: Tên đơn vị sở hữu
+    aliases:
+    - tên đơn vị
+    - tên PnL
+    bindings:
+      business_units:
+        source_fact: business_units
+        column: pnl_name
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Tên đơn vị sở hữu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+      findings:
+        source_fact: business_units
+        column: pnl_name
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Tên đơn vị sở hữu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+        join_path:
+        - findings_to_assets
+        - assets_to_business_units
+      assets:
+        source_fact: business_units
+        column: pnl_name
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Tên đơn vị sở hữu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+        join_path:
+        - assets_to_business_units
+    enabled: true
+  priority:
+    id: priority
+    display_name: Mức ưu tiên ticket
+    aliases:
+    - ưu tiên
+    - độ ưu tiên
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: priority
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức ưu tiên ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - Critical
+        - 2 - High
+        - 3 - Moderate
+        - 4 - Low
+        value_aliases:
+          1 - Critical:
+          - p1
+          - critical
+          - ưu tiên 1
+          - ưu tiên nghiêm trọng
+          2 - High:
+          - p2
+          - high
+          - ưu tiên 2
+          - ưu tiên cao
+          3 - Moderate:
+          - p3
+          - moderate
+          - ưu tiên 3
+          - ưu tiên trung bình
+          4 - Low:
+          - p4
+          - low
+          - ưu tiên 4
+          - ưu tiên thấp
+      ticket_events:
+        source_fact: ticket_events
+        column: priority
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức ưu tiên ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - Critical
+        - 2 - High
+        - 3 - Moderate
+        - 4 - Low
+        value_aliases:
+          1 - Critical:
+          - p1
+          - critical
+          - ưu tiên 1
+          - ưu tiên nghiêm trọng
+          2 - High:
+          - p2
+          - high
+          - ưu tiên 2
+          - ưu tiên cao
+          3 - Moderate:
+          - p3
+          - moderate
+          - ưu tiên 3
+          - ưu tiên trung bình
+          4 - Low:
+          - p4
+          - low
+          - ưu tiên 4
+          - ưu tiên thấp
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: priority
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mức ưu tiên ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - Critical
+        - 2 - High
+        - 3 - Moderate
+        - 4 - Low
+        value_aliases:
+          1 - Critical:
+          - p1
+          - critical
+          - ưu tiên 1
+          - ưu tiên nghiêm trọng
+          2 - High:
+          - p2
+          - high
+          - ưu tiên 2
+          - ưu tiên cao
+          3 - Moderate:
+          - p3
+          - moderate
+          - ưu tiên 3
+          - ưu tiên trung bình
+          4 - Low:
+          - p4
+          - low
+          - ưu tiên 4
+          - ưu tiên thấp
+    enabled: true
+  product:
+    id: product
+    display_name: Tên sản phẩm
+    aliases:
+    - sản phẩm
+    - phần mềm
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: product
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Tên sản phẩm
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  published_at:
+    id: published_at
+    display_name: Thời điểm công bố CVE
+    aliases:
+    - ngày công bố
+    - ngày phát hành CVE
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: published_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm công bố CVE
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+    enabled: true
+  ransomware_use:
+    id: ransomware_use
+    display_name: Thông tin sử dụng trong chiến dịch ransomware
+    aliases:
+    - ransomware
+    - mã độc tống tiền
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: ransomware_use
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Thông tin sử dụng trong chiến dịch ransomware
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - Known
+        - Unknown
+        value_aliases:
+          Known:
+          - known
+          - đã ghi nhận
+          Unknown:
+          - unknown
+          - chưa xác định
+    enabled: true
+  reassignment_count:
+    id: reassignment_count
+    display_name: Số lần thay đổi phân công
+    aliases:
+    - số lần chuyển nhóm
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: reassignment_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số lần thay đổi phân công
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+      ticket_events:
+        source_fact: ticket_events
+        column: reassignment_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số lần thay đổi phân công
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: reassignment_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số lần thay đổi phân công
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+    enabled: true
+  reopen_count:
+    id: reopen_count
+    display_name: Số lần ticket được mở lại
+    aliases:
+    - số lần mở lại
+    - reopen
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: reopen_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số lần ticket được mở lại
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+      ticket_events:
+        source_fact: ticket_events
+        column: reopen_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số lần ticket được mở lại
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: reopen_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số lần ticket được mở lại
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+    enabled: true
+  required_action:
+    id: required_action
+    display_name: Hành động khắc phục được yêu cầu
+    aliases:
+    - yêu cầu khắc phục
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: required_action
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Hành động khắc phục được yêu cầu
+        filterable: true
+        groupable: false
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  resolved_at:
+    id: resolved_at
+    display_name: Thời điểm xử lý hoàn tất
+    aliases:
+    - ngày xử lý
+    - ngày khắc phục
+    bindings:
+      findings:
+        source_fact: findings
+        column: resolved_at
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Nullable(Date)
+        nullable: true
+        low_cardinality: false
+        description: Ngày khắc phục finding trên tài sản.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - is_null
+        - is_not_null
+        value_mode: temporal
+        null_policy: preserve_unknown
+        range_end: exclusive
+        format: YYYY-MM-DD
+      tickets:
+        source_fact: tickets
+        column: resolved_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: Nullable(DateTime64(6, 'UTC'))
+        nullable: true
+        low_cardinality: false
+        description: Thời điểm xử lý hoàn tất
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - is_null
+        - is_not_null
+        value_mode: temporal
+        null_policy: preserve_unknown
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+      ticket_events:
+        source_fact: ticket_events
+        column: resolved_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: Nullable(DateTime64(6, 'UTC'))
+        nullable: true
+        low_cardinality: false
+        description: Thời điểm xử lý hoàn tất
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - is_null
+        - is_not_null
+        value_mode: temporal
+        null_policy: preserve_unknown
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+    enabled: true
+  scan_status:
+    id: scan_status
+    display_name: Trạng thái quét tài sản
+    aliases:
+    - trạng thái scan
+    - tình trạng quét
+    bindings:
+      assets:
+        source_fact: assets
+        column: scan_status
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Trạng thái quét tài sản
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - COMPLETE
+        - NOT_SCANNED
+        value_aliases:
+          COMPLETE:
+          - complete
+          - đã quét
+          - đã scan
+          - quét hoàn tất
+          NOT_SCANNED:
+          - not scanned
+          - chưa quét
+          - chưa scan
+      findings:
+        source_fact: assets
+        column: scan_status
+        source_kind: joined
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Trạng thái quét tài sản
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - COMPLETE
+        - NOT_SCANNED
+        value_aliases:
+          COMPLETE:
+          - complete
+          - đã quét
+          - đã scan
+          - quét hoàn tất
+          NOT_SCANNED:
+          - not scanned
+          - chưa quét
+          - chưa scan
+        join_path:
+        - findings_to_assets
+    enabled: true
+  score_date:
+    id: score_date
+    display_name: Ngày tính điểm EPSS
+    aliases:
+    - ngày EPSS
+    - ngày tính điểm
+    bindings:
+      exploit_probability:
+        source_fact: exploit_probability
+        column: score_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Ngày tính điểm EPSS
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+    enabled: true
+  severity:
+    id: severity
+    display_name: Mức độ nghiêm trọng của lỗ hổng
+    aliases:
+    - mức độ lỗ hổng
+    - mức nghiêm trọng
+    bindings:
+      findings:
+        source_fact: findings
+        column: severity
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Mức độ nghiêm trọng của lỗ hổng
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - is_null
+        - is_not_null
+        value_mode: enum
+        null_policy: preserve_unknown
+        allowed_values:
+        - CRITICAL
+        - HIGH
+        - MEDIUM
+        - LOW
+        - NONE
+        value_aliases:
+          CRITICAL:
+          - critical
+          - nghiêm trọng
+          - rất nghiêm trọng
+          - tới hạn
+          HIGH:
+          - high
+          - cao
+          - mức cao
+          MEDIUM:
+          - medium
+          - trung bình
+          - mức trung bình
+          LOW:
+          - low
+          - thấp
+          - mức thấp
+          NONE:
+          - none
+          - không có mức độ
+        null_meaning: unknown_severity
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: severity
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Mức độ nghiêm trọng của lỗ hổng
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - is_null
+        - is_not_null
+        value_mode: enum
+        null_policy: preserve_unknown
+        allowed_values:
+        - CRITICAL
+        - HIGH
+        - MEDIUM
+        - LOW
+        - NONE
+        value_aliases:
+          CRITICAL:
+          - critical
+          - nghiêm trọng
+          - rất nghiêm trọng
+          - tới hạn
+          HIGH:
+          - high
+          - cao
+          - mức cao
+          MEDIUM:
+          - medium
+          - trung bình
+          - mức trung bình
+          LOW:
+          - low
+          - thấp
+          - mức thấp
+          NONE:
+          - none
+          - không có mức độ
+        null_meaning: unknown_severity
+    enabled: true
+  sla_days:
+    id: sla_days
+    display_name: Số ngày SLA cho phép
+    aliases:
+    - số ngày SLA
+    - thời hạn cho phép
+    bindings:
+      findings:
+        source_fact: findings
+        column: sla_days
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Nullable(Int64)
+        nullable: true
+        low_cardinality: false
+        description: Số ngày SLA cho phép
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+        bounds:
+          min: 0
+    enabled: true
+  snapshot_date:
+    id: snapshot_date
+    display_name: Ngày chốt dữ liệu
+    aliases:
+    - ngày snapshot
+    - mốc dữ liệu
+    bindings:
+      findings:
+        source_fact: findings
+        column: snapshot_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Ngày chốt dữ liệu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: snapshot_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Mốc cuối tháng được sử dụng để tái dựng trạng thái ticket.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+      assets:
+        source_fact: assets
+        column: snapshot_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Ngày chốt dữ liệu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+      business_units:
+        source_fact: business_units
+        column: snapshot_date
+        source_kind: local
+        logical_type: date
+        clickhouse_type: Date
+        nullable: false
+        low_cardinality: false
+        description: Ngày chốt dữ liệu
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        format: YYYY-MM-DD
+    enabled: true
+  source_year:
+    id: source_year
+    display_name: Năm của file dữ liệu NVD
+    aliases:
+    - năm nguồn
+    - năm file NVD
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: source_year
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Năm của file dữ liệu NVD
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 1999
+          max: 9999
+    enabled: true
+  status:
+    id: status
+    display_name: Trạng thái nghiệp vụ
+    aliases:
+    - trạng thái
+    - tình trạng
+    bindings:
+      findings:
+        source_fact: findings
+        column: status
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Trạng thái xử lý finding đã chuẩn hóa.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - OPEN
+        - IN_PROGRESS
+        - RESOLVED
+        value_aliases:
+          OPEN:
+          - open
+          - đang mở
+          - mới phát hiện
+          - new
+          IN_PROGRESS:
+          - in progress
+          - đang xử lý
+          - đang khắc phục
+          - working
+          RESOLVED:
+          - resolved
+          - đã xử lý
+          - đã khắc phục
+          - đã vá
+          - fixed
+        compound_terms:
+          chưa vá:
+          - OPEN
+          - IN_PROGRESS
+          chưa khắc phục:
+          - OPEN
+          - IN_PROGRESS
+          chưa xử lý xong:
+          - OPEN
+          - IN_PROGRESS
+      tickets:
+        source_fact: tickets
+        column: status
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Trạng thái cuối cùng đã ghi nhận của ticket.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - Active
+        - New
+        - Resolved
+        - Closed
+        - Awaiting User Info
+        - Awaiting Vendor
+        - Awaiting Problem
+        - Awaiting Evidence
+        - '-100'
+        value_aliases:
+          Active:
+          - active
+          - trạng thái active
+          New:
+          - new
+          - mới tạo
+          - ticket mới
+          Resolved:
+          - resolved
+          - đã giải quyết
+          Closed:
+          - closed
+          - đã đóng
+          - ticket đã đóng
+          Awaiting User Info:
+          - chờ người dùng
+          - chờ thông tin người dùng
+          Awaiting Vendor:
+          - chờ nhà cung cấp
+          - chờ vendor
+          Awaiting Problem:
+          - chờ xử lý problem
+          Awaiting Evidence:
+          - chờ bằng chứng
+          '-100': []
+        ambiguous_terms:
+        - đang mở
+        - ticket mở
+        - chưa đóng
+        - đang xử lý
+      ticket_events:
+        source_fact: ticket_events
+        column: status
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Trạng thái ticket tại từng sự kiện cập nhật.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - Active
+        - New
+        - Resolved
+        - Closed
+        - Awaiting User Info
+        - Awaiting Vendor
+        - Awaiting Problem
+        - Awaiting Evidence
+        - '-100'
+        value_aliases:
+          Active:
+          - active
+          - trạng thái active
+          New:
+          - new
+          - mới tạo
+          - ticket mới
+          Resolved:
+          - resolved
+          - đã giải quyết
+          Closed:
+          - closed
+          - đã đóng
+          - ticket đã đóng
+          Awaiting User Info:
+          - chờ người dùng
+          - chờ thông tin người dùng
+          Awaiting Vendor:
+          - chờ nhà cung cấp
+          - chờ vendor
+          Awaiting Problem:
+          - chờ xử lý problem
+          Awaiting Evidence:
+          - chờ bằng chứng
+          '-100': []
+        ambiguous_terms:
+        - đang mở
+        - ticket mở
+        - chưa đóng
+        - đang xử lý
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: status
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Trạng thái ticket tại mốc snapshot cuối tháng.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - Active
+        - New
+        - Resolved
+        - Closed
+        - Awaiting User Info
+        - Awaiting Vendor
+        - Awaiting Problem
+        - Awaiting Evidence
+        - '-100'
+        value_aliases:
+          Active:
+          - active
+          - trạng thái active
+          New:
+          - new
+          - mới tạo
+          - ticket mới
+          Resolved:
+          - resolved
+          - đã giải quyết
+          Closed:
+          - closed
+          - đã đóng
+          - ticket đã đóng
+          Awaiting User Info:
+          - chờ người dùng
+          - chờ thông tin người dùng
+          Awaiting Vendor:
+          - chờ nhà cung cấp
+          - chờ vendor
+          Awaiting Problem:
+          - chờ xử lý problem
+          Awaiting Evidence:
+          - chờ bằng chứng
+          '-100': []
+        ambiguous_terms:
+        - đang mở
+        - ticket mở
+        - chưa đóng
+        - đang xử lý
+    enabled: true
+  status_raw:
+    id: status_raw
+    display_name: Trạng thái xử lý trước chuẩn hóa
+    aliases:
+    - trạng thái gốc
+    - raw status
+    bindings:
+      findings:
+        source_fact: findings
+        column: status_raw
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Trạng thái gốc chưa chuẩn hóa. Chỉ dùng khi cần phân tích cách ghi dữ liệu.
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+        usage: diagnostic
+    enabled: true
+  subcategory:
+    id: subcategory
+    display_name: Nhóm sự cố chi tiết
+    aliases:
+    - nhóm phụ
+    - phân loại chi tiết
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: subcategory
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Nhóm sự cố chi tiết
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_events:
+        source_fact: ticket_events
+        column: subcategory
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(Nullable(String))
+        nullable: true
+        low_cardinality: true
+        description: Nhóm sự cố chi tiết
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: subcategory
+        source_kind: local
+        logical_type: string
+        clickhouse_type: Nullable(String)
+        nullable: true
+        low_cardinality: false
+        description: Nhóm sự cố chi tiết
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        - is_null
+        - is_not_null
+        value_mode: open
+        null_policy: preserve_unknown
+    enabled: true
+  ticket_id:
+    id: ticket_id
+    display_name: Mã ticket
+    aliases:
+    - mã phiếu
+    - mã ticket
+    - incident ID
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: ticket_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+      ticket_events:
+        source_fact: ticket_events
+        column: ticket_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: ticket_id
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mã ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  update_count:
+    id: update_count
+    display_name: Số thứ tự cập nhật ticket
+    aliases:
+    - số lần cập nhật
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: update_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số thứ tự cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+      ticket_events:
+        source_fact: ticket_events
+        column: update_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số thứ tự cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: update_count
+        source_kind: local
+        logical_type: integer
+        clickhouse_type: Int64
+        nullable: false
+        low_cardinality: false
+        description: Số thứ tự cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        - in
+        - not_in
+        value_mode: open
+        null_policy: not_nullable
+        bounds:
+          min: 0
+    enabled: true
+  updated_at:
+    id: updated_at
+    display_name: Thời điểm cập nhật ticket
+    aliases:
+    - ngày cập nhật
+    - lần cập nhật
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: updated_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+      ticket_events:
+        source_fact: ticket_events
+        column: updated_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: updated_at
+        source_kind: local
+        logical_type: datetime
+        clickhouse_type: DateTime64(6, 'UTC')
+        nullable: false
+        low_cardinality: false
+        description: Thời điểm cập nhật ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - gt
+        - gte
+        - lt
+        - lte
+        value_mode: temporal
+        null_policy: not_nullable
+        range_end: exclusive
+        timezone: UTC
+        format: iso8601_with_timezone
+    enabled: true
+  urgency:
+    id: urgency
+    display_name: Mức khẩn cấp của ticket
+    aliases:
+    - khẩn cấp
+    - độ khẩn cấp
+    bindings:
+      tickets:
+        source_fact: tickets
+        column: urgency
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức khẩn cấp của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - High
+        - 2 - Medium
+        - 3 - Low
+        value_aliases:
+          1 - High:
+          - high
+          - cao
+          - mức 1
+          2 - Medium:
+          - medium
+          - trung bình
+          - mức 2
+          3 - Low:
+          - low
+          - thấp
+          - mức 3
+      ticket_events:
+        source_fact: ticket_events
+        column: urgency
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Mức khẩn cấp của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - High
+        - 2 - Medium
+        - 3 - Low
+        value_aliases:
+          1 - High:
+          - high
+          - cao
+          - mức 1
+          2 - Medium:
+          - medium
+          - trung bình
+          - mức 2
+          3 - Low:
+          - low
+          - thấp
+          - mức 3
+      ticket_snapshot:
+        source_fact: ticket_snapshot
+        column: urgency
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Mức khẩn cấp của ticket
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - 1 - High
+        - 2 - Medium
+        - 3 - Low
+        value_aliases:
+          1 - High:
+          - high
+          - cao
+          - mức 1
+          2 - Medium:
+          - medium
+          - trung bình
+          - mức 2
+          3 - Low:
+          - low
+          - thấp
+          - mức 3
+    enabled: true
+  vendor:
+    id: vendor
+    display_name: Nhà cung cấp
+    aliases:
+    - hãng
+    - nhà cung cấp
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: vendor
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Nhà cung cấp
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true
+  vuln_status:
+    id: vuln_status
+    display_name: Trạng thái phân tích CVE trong NVD
+    aliases:
+    - trạng thái NVD
+    - trạng thái phân tích
+    bindings:
+      vulnerabilities:
+        source_fact: vulnerabilities
+        column: vuln_status
+        source_kind: local
+        logical_type: string
+        clickhouse_type: LowCardinality(String)
+        nullable: false
+        low_cardinality: true
+        description: Trạng thái phân tích CVE trong NVD
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        value_mode: enum
+        null_policy: not_nullable
+        allowed_values:
+        - Analyzed
+        - Deferred
+        - Modified
+        - Awaiting Analysis
+        - Received
+        - Rejected
+        - Undergoing Analysis
+        value_aliases:
+          Analyzed:
+          - đã phân tích
+          Deferred:
+          - trì hoãn
+          Modified:
+          - đã sửa đổi
+          Awaiting Analysis:
+          - chờ phân tích
+          Received:
+          - đã tiếp nhận
+          Rejected:
+          - bị từ chối
+          Undergoing Analysis:
+          - đang phân tích
+    enabled: true
+  vulnerability_name:
+    id: vulnerability_name
+    display_name: Tên lỗ hổng
+    aliases:
+    - tên CVE
+    - tên lỗ hổng
+    bindings:
+      known_exploited:
+        source_fact: known_exploited
+        column: vulnerability_name
+        source_kind: local
+        logical_type: string
+        clickhouse_type: String
+        nullable: false
+        low_cardinality: false
+        description: Tên lỗ hổng
+        filterable: true
+        groupable: true
+        selectable: true
+        allowed_operators:
+        - eq
+        - ne
+        - in
+        - not_in
+        - contains
+        value_mode: open
+        null_policy: not_nullable
+    enabled: true

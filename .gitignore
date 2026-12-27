@@ -1,0 +1,187 @@
+data/synthetic/
+archive/legacy/
+*.parquet
+__pycache__/
+*.pyc
+.venv/
+.env
+experiments/logs/
+data/raw/**
+data/processed/**
+.env.local
+.env.*.local
+!.env.example
+.pytest_cache/
+clickhouse_data/
+clickhouse_logs/
+*.log
+
+
+# BEGIN SOC AI COPILOT SECURITY RULES V1
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+service-account*.json
+secrets/
+credentials/
+.secrets/
+
+# Python environments and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Raw and generated datasets
+/data/raw/
+/data/processed/
+/data/synthetic/
+/data/cache/
+/data/tmp/
+*.parquet
+*.arrow
+*.feather
+
+# Experiment outputs
+/experiments/results/
+/experiments/logs/
+/experiments/cache/
+/experiments/outputs/
+
+# Local backups and exported documents
+/archive/
+/docs/exports/
+/backups/
+/backup/
+*.bak
+*.tmp
+*.temp
+*.log
+*.old
+*.swp
+
+# Local ClickHouse storage
+/clickhouse_data/
+/clickhouse_logs/
+/warehouse/data/
+/warehouse/logs/
+/docker/volumes/
+
+# Local handoff documents requiring manual review
+/PROJECT_HANDOFF.md
+/PROJECT_HANDOFF_SHARE.md
+
+# Local IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local notebooks and caches
+.ipynb_checkpoints/
+.cache/
+
+# END SOC AI COPILOT SECURITY RULES V1
+
+# BEGIN SOC PRODUCT REPOSITORY ISOLATION V1
+
+# Original local configuration with frozen checksum
+/configs/synthetic.yaml
+!/configs/synthetic.example.yaml
+
+# Local project context
+/AGENTS.md
+/PROJECT_HANDOFF*.md
+/CHANGELOG.md
+
+# Training and management documents
+/docs/MENTOR_REQUIREMENTS.md
+/docs/RUBRIC.md
+/docs/ROADMAP.md
+/docs/PROJECT_CONTEXT.md
+/docs/PROJECT_STATUS.md
+/docs/EVALUATION_PROTOCOL.md
+/docs/STEP_10_PLAN.md
+/docs/research_plan.md
+/docs/paper_summary.md
+/docs/exports/
+
+# Local reference and private material
+/private/
+/internal/
+/mentor/
+/handoff/
+/attachments/
+/references/
+/archive/
+
+# Local datasets and generated outputs
+/data/raw/
+/data/processed/
+/data/synthetic/
+/experiments/results/
+/experiments/logs/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# END SOC PRODUCT REPOSITORY ISOLATION V1
+
+# BEGIN WEEK1 PRE-PUSH RULES
+
+# Local text exports, audit reports and debug output
+*.txt
+
+# Required Python dependency manifest
+!/requirements.txt
+
+# Temporary and backup files
+*.bak
+*.bak.*
+*.tmp
+*.temp
+*.old
+*.log
+*.orig
+*.swp
+
+# Local archives
+*.zip
+*.7z
+*.rar
+
+# Local audit and rebuild artifacts
+/SOC_Audit/
+/SOC_Backups/
+/rebuild_workspace/
+/local_reports/
+
+# Operating system artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# END WEEK1 PRE-PUSH RULES
