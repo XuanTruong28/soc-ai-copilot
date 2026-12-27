@@ -18,7 +18,7 @@ Ví dụ, khi hỏi có bao nhiêu lỗ hổng quá hạn trên các máy chủ,
 
 Dự án sử dụng dữ liệu lỗ hổng từ NVD, CISA KEV và FIRST EPSS, cùng nhật ký xử lý ticket từ UCI. Tài sản, đơn vị sở hữu và các cặp tài sản–CVE được tạo bằng bộ sinh Synthetic V2. Các kết quả trên bộ dữ liệu này chỉ phản ánh môi trường giả lập.
 
-Để dựng lại kho, cần Python 3.12, Docker, image ClickHouse và sáu tệp nguồn khớp với `data/manifest.json`. Kho mã chỉ lưu thông tin xác minh các tệp nguồn. Các bước chuẩn bị, dựng kho và chạy kiểm thử có trong [hướng dẫn vận hành](docs/RUNBOOK.md).
+Để dựng lại kho, cần Python 3.12, Docker, image ClickHouse và sáu tệp nguồn khớp với `data/manifest.json`. Repo có sẵn CISA KEV, ba tệp NVD và UCI. Xem [hướng dẫn dữ liệu](data/README.md) để lấy và xác minh EPSS trước khi dựng kho. Các bước chuẩn bị, dựng kho và chạy kiểm thử có trong [hướng dẫn vận hành](docs/RUNBOOK.md).
 
 ## Cấu trúc dự án
 

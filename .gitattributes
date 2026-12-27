@@ -1,0 +1,5 @@
+/data/raw/cisa_kev/known_exploited_vulnerabilities.csv -text -filter -ident -working-tree-encoding
+/data/raw/uci/incident_event_log.zip -text -filter -ident -working-tree-encoding
+/data/raw/nvd/nvdcve-2.0-2024.json.gz -text -filter -ident -working-tree-encoding
+/data/raw/nvd/nvdcve-2.0-2025.json.gz -text -filter -ident -working-tree-encoding
+/data/raw/nvd/nvdcve-2.0-2026.json.gz -text -filter -ident -working-tree-encoding

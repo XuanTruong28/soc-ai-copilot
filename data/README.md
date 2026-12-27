@@ -9,13 +9,19 @@
 
 ## Chuẩn bị nguồn trên máy mới
 
-Dùng Python 3.12 tại thư mục gốc. Với bản sao đã chốt trên ổ riêng, thay đường dẫn mẫu bằng thư mục chứa bốn thư mục con `cisa_kev`, `nvd`, `epss`, `uci`.
+Repo lưu nguyên bản năm tệp đã chốt trong `data/raw/`. EPSS được lấy trực tiếp từ nhà cung cấp. Sau khi clone, chạy lệnh sau tại thư mục gốc bằng Python 3.12.
 
 ```powershell
-python -I -B scripts/download_data.py --from-dir ".\snapshot\raw"
+python -I -B scripts/download_data.py
 ```
 
-Nếu chưa có bản sao, chạy `python -I -B scripts/download_data.py` để thử tải các tệp còn thiếu. Script chỉ nhận tệp trùng khớp từng byte theo manifest. Tệp NVD và KEV có thể thay đổi. Nếu nguồn công khai không còn đúng phiên bản, cần khôi phục bản lưu hợp lệ. Không sửa checksum để chấp nhận dữ liệu mới.
+Script xác minh năm tệp có sẵn và thử tải EPSS ngày 24/12/2026. Nếu không khớp SHA-256, dừng và kiểm tra lại bản lưu hợp lệ của ngày đó. Không thay bằng điểm hiện tại hay sửa manifest.
+
+## Ghi nguồn
+
+- CISA Known Exploited Vulnerabilities Catalog, [CC0](https://github.com/cisagov/kev-data/blob/develop/LICENSE).
+- NIST National Vulnerability Database, các tệp CVE 2024–2026. This product uses data from the NVD API but is not endorsed or certified by the NVD. Nội dung từ bên thứ ba giữ điều kiện sử dụng tương ứng.
+- Claudio Amaral, Marcelo Fantinato và Sarajane Peres, [Incident management process enriched event log](https://doi.org/10.24432/C57S4H), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tệp ZIP được giữ nguyên.
 
 ## Kiểm tra và dựng lại
 
@@ -29,4 +35,4 @@ python -I -B scripts/rebuild_week1.py --run
 
 Lệnh đầu kiểm tra ngoại tuyến. Lệnh thứ hai đọc và kiểm tra dữ liệu nguồn. Lệnh cuối dựng kho tạm và chạy kiểm thử. Báo cáo JSON ghi nhận lần đối chiếu kho đang chạy, không chứng nhận cài đặt trên máy mới.
 
-Nguồn gồm [CISA KEV](https://github.com/cisagov/kev-data), [NVD](https://nvd.nist.gov/vuln/data-feeds), [FIRST EPSS](https://www.first.org/epss/data) do Empirical Security tạo điểm và [UCI Incident Log](https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log). Tệp nguồn, Parquet và thông tin đăng nhập được giữ ngoài Git. Xem [bảng mô tả nguồn](../reports/week-01/data_sources.md) để biết phạm vi thời gian và điều kiện sử dụng.
+Nguồn gồm [CISA KEV](https://github.com/cisagov/kev-data), [NVD](https://nvd.nist.gov/vuln/data-feeds), [FIRST EPSS](https://www.first.org/epss/data) do Empirical Security tạo điểm và [UCI Incident Log](https://archive.ics.uci.edu/dataset/498/incident+management+process+enriched+event+log). Tệp EPSS, Parquet và thông tin đăng nhập được giữ ngoài Git. Xem [bảng mô tả nguồn](../reports/week-01/data_sources.md) để biết phạm vi thời gian và điều kiện sử dụng.
