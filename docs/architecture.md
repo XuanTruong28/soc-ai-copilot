@@ -48,7 +48,7 @@ The active definitions live in `semantic_layer/catalog/`. The empty YAML placeho
 | `dimensions.yaml` | Grouping and filtering fields | Apply KEV membership and overdue flags |
 | `relationships.yaml` | Approved join paths and cardinality | Relate findings to their owning assets |
 
-For the [worked example](../README.md#run-a-verified-example), the `findings` fact uses `finding_count` with both `is_kev = true` and `is_overdue = true`. The snapshot gives 1,562 asset–CVE pairs. Omitting KEV gives 6,455. The difference of 4,893 illustrates a scope error even though both statements execute successfully.
+For the [worked example](RUNBOOK.md#run-a-verified-example), the `findings` fact uses `finding_count` with both `is_kev = true` and `is_overdue = true`. The snapshot gives 1,512 asset–CVE pairs. Omitting KEV gives 6,524. The difference of 5,012 illustrates a scope error even though both statements execute successfully.
 
 ## Warehouse construction
 
@@ -105,4 +105,23 @@ Successful execution starts with coverage `UNKNOWN` and answer status `UNASSESSE
 
 The recorded 10.8.5 run passed all 653 tests, including 481 unit tests, 86 compiler integration tests and 86 executor integration tests. The integration suites exercise the same business cases through two execution paths. All 13 monitored files kept their checksums during that run.
 
-The [evaluation plan](evaluation.md) covers future natural-language tests, including full-catalog selection versus BM25 top-five retrieval. A clean rebuild from the frozen inputs still needs a separate demonstration. No LLM or remote planning document is required for the current structured query path.
+A local rebuild passed 656 checks after the CVSS correction. The later
+682-test run passed against the rebuilt warehouse. A fresh-machine run
+remains pending. The [runbook](RUNBOOK.md) documents the image digest.
+The [evaluation plan](evaluation.md) defines the fact selection experiment.
+
+## Filter and time semantics
+
+Vendor, product, hostname and business-unit IDs are matched without regard
+to case. The executor checks each literal against its reference domain.
+A missing value prompts clarification. A valid value can still produce zero
+after other filters. This alone does not establish complete scan coverage.
+Grouping requires the time dimension in the output, except for a valid
+monthly snapshot scope. Validation diagnostics retain the field and reason.
+Ambiguous ticket status requests clarification before data execution.
+
+<!-- SOC31C -->
+## Week 2 checkpoint
+
+See the [current evaluation protocol](evaluation.md#fact-selection-experiment) and [Week 2 validation](verification.md). The original data/validation_summary.json must be interpreted with its input version. Cross-machine setup remains unverified.
+<!-- /SOC31C -->

@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # SOC AI COPILOT
 # SYNTHETIC DATASET V2
 # Independent deterministic generator
@@ -37,7 +37,7 @@ cve_distribution:
   widespread_severity: HIGH
 
 # Simulated internal remediation policy.
-# Not an official SOC policy.
+# Simulated remediation policy for research purposes.
 
 sla_days:
   CRITICAL: 7

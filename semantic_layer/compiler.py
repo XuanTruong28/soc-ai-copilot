@@ -13,6 +13,7 @@ from .validator import (
     SemanticQueryValidator,
     ValidatedQuery,
     normalize_filter_value,
+    CASE_INSENSITIVE_FIELDS,
 )
 
 
@@ -237,6 +238,10 @@ class _Builder:
 
         column = self.column(did)
         kind = binding["logical_type"]
+
+        # Keep original values in projections, grouping and JOIN keys.
+        if did in CASE_INSENSITIVE_FIELDS and binding.get("value_mode") == "open":
+            column = f"lowerUTF8({column})"
 
         if operator == "is_null":
             return f"isNull({column})"
@@ -496,6 +501,48 @@ class SemanticSQLCompiler:
             raise TypeError("Expected SemanticCatalog")
 
         self.validator = SemanticQueryValidator(self.catalog)
+
+    def value_probes(self, validated):
+        """Check each literal in its reference domain, independently of other filters."""
+        domains = {"pnl_id": "business_units", "hostname": "assets",
+                   "vendor": "known_exploited", "product": "known_exploited"}
+        groups = {}
+        for item in validated.query.filters:
+            did = item.dimension
+            op = _value(item.operator)
+            if did not in domains or op not in {"eq", "ne", "in", "not_in", "contains"}:
+                continue
+            values = item.value if op in {"in", "not_in"} else (item.value,)
+            for value in values:
+                groups.setdefault(did, {})[("contains" if op == "contains" else "eq", value)] = None
+
+        for did, terms in groups.items():
+            domain = domains[did]
+            binding = self.catalog.get_dimension_binding(domain, did)
+            if _path(binding) or binding["logical_type"] != "string" or not binding.get("filterable"):
+                raise CompilationError("Invalid reference binding")
+            builder = _Builder(self.catalog, validated)
+            table = builder.table(domain)
+            col = "lowerUTF8(" + _id(binding["column"]) + ")"
+            keys = list(terms)
+            # Keep URL-bound parameters small even for long Unicode literals.
+            while keys:
+                params, clauses, size = {}, [], 0
+                while keys and len(params) < 64:
+                    op, value = keys[0]
+                    cost = len(value.encode("utf-8")) * 3 + 32
+                    if params and size + cost > 12000:
+                        break
+                    keys.pop(0)
+                    size += cost
+                    idx = len(params)
+                    params[f"p{idx}"] = value
+                    param = "{p" + str(idx) + ":String}"
+                    expr = (f"positionUTF8({col}, {param}) > 0" if op == "contains"
+                            else f"{col} = {param}")
+                    clauses.append(f"toUInt8(countIf({expr}) > 0) AS v{idx}")
+                sql = "SELECT count() AS total, " + ", ".join(clauses) + " FROM " + table
+                yield did, sql, params
 
     def compile(self, validated):
         if not isinstance(validated, ValidatedQuery):

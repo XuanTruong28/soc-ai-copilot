@@ -340,49 +340,47 @@ def extract_cvss(metrics):
         ("cvssMetricV2", "2.0"),
     ]
 
-    for key, version in priority:
-        entries = metrics.get(key, [])
+    # Primary across ALL versions first, then prefer newer CVSS.
+    candidates = [
+        (version, entry)
+        for key, version in priority
+        for entry in (metrics.get(key) or [])
+    ]
+    versions = [version for _, version in priority]
+    candidates.sort(key=lambda pair: (
+        pair[1].get("type") != "Primary",
+        versions.index(pair[0]),
+        str(pair[1].get("source", "")),
+    ))
+    for version, item in candidates:
+        data = item.get("cvssData") or {}
 
-        if not entries:
+        score = data.get("baseScore")
+
+        if score is None:
             continue
 
-        entries = sorted(
-            entries,
-            key=lambda entry: (
-                entry.get("type") != "Primary",
-                str(entry.get("source", "")),
-            )
+        score = float(score)
+
+        require(
+            0 <= score <= 10,
+            f"Invalid CVSS score: {score}"
         )
 
-        for item in entries:
-            data = item.get("cvssData") or {}
+        severity = (
+            data.get("baseSeverity")
+            or item.get("baseSeverity")
+        )
 
-            score = data.get("baseScore")
-
-            if score is None:
-                continue
-
-            score = float(score)
-
-            require(
-                0 <= score <= 10,
-                f"Invalid CVSS score: {score}"
-            )
-
-            severity = (
-                data.get("baseSeverity")
-                or item.get("baseSeverity")
-            )
-
-            return {
-                "cvss_version": version,
-                "cvss_score": score,
-                "severity": (
-                    severity.upper() if severity else None
-                ),
-                "cvss_source": clean(item.get("source")),
-                "cvss_vector": clean(data.get("vectorString")),
-            }
+        return {
+            "cvss_version": version,
+            "cvss_score": score,
+            "severity": (
+                severity.upper() if severity else None
+            ),
+            "cvss_source": clean(item.get("source")),
+            "cvss_vector": clean(data.get("vectorString")),
+        }
 
     return {
         "cvss_version": None,

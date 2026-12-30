@@ -67,7 +67,7 @@ with the vulnerability or synthetic asset datasets.
 | Historical ticket count | Count tickets within one snapshot month |
 | Number of registered assets | count() on dim_asset |
 
-## Reference business metrics
+## Reference business metrics (Primary-first, regenerated)
 
 | Metric | Value |
 |---|---:|
@@ -75,10 +75,10 @@ with the vulnerability or synthetic asset datasets.
 | Scanned assets | 850 |
 | Affected assets | 810 |
 | Findings | 15000 |
-| Distinct CVEs in findings | 8371 |
+| Distinct CVEs in findings | 8324 |
 | KEV findings | 3000 |
-| Overdue findings | 6455 |
-| Overdue KEV findings | 1562 |
+| Overdue findings | 6524 |
+| Overdue KEV findings | 1512 |
 | Findings missing CVSS | 525 |
 | Unknown overdue status | 525 |
 
@@ -278,3 +278,28 @@ The following definitions are extracted from warehouse/schema.sql.
 | is_overdue | Nullable(Bool) |
 | snapshot_date | Date |
 | is_synthetic | Bool |
+
+
+## CVSS selection — Week 2 Phase 1
+
+For fact_nvd skip entries without a baseScore. Prefer type Primary across
+versions, then CVSS 4.0, 3.1, 3.0, 2.0, then source in lexical order.
+Keep the first input entry on a tie. Primary denotes the feed role, not a
+guarantee of NVD authorship. A selected score outside [0,10] fails the run.
+Keep severity, source and vector from the same entry. No score means unknown.
+SLA uses configured days by severity. A known due date is overdue only
+before the snapshot date and when status is not RESOLVED.
+Week 1 counts are historical. See phase1.json for paired rerun counts.
+
+<!-- SOC31C -->
+## Phiên bản dữ liệu
+
+| Mốc | CVE riêng biệt trong finding | Finding quá hạn | Quá hạn thuộc KEV |
+|---|---:|---:|---:|
+| Tuần 1, quy tắc cũ | 8.371 | 6.455 | 1.562 |
+| Tuần 2, ưu tiên Primary và sinh lại | 8.324 | 6.524 | 1.512 |
+
+Cả hai cùng mốc 25/12/2026. Khi sinh lại có thay đổi cặp tài sản–CVE. Không quy toàn bộ chênh lệch cho riêng việc đổi điểm trên cùng cặp.
+
+[Trích xuất so sánh CVSS](phase1.json) · [Đối chiếu trực tiếp](verification.md). Bản trích xuất chỉ chứa các chỉ số đã chọn.
+<!-- /SOC31C -->

@@ -59,7 +59,7 @@ Source: `W1_2_1_SOURCE_COVERAGE.txt` (W1.2.1, frozen Parquet files). Values are 
 - Missing `resolved_at` affects 3,141 event rows and 1,556 final ticket rows. Use the ticket table for ticket counts. A missing resolution timestamp alone cannot establish that a ticket is still open.
 - The UCI log contains 24,918 distinct tickets. Use fact_tickets for final recorded states and fact_ticket_events for updates. Historical monthly snapshots cover February 2016 through January 2017.
 - The synthetic snapshot contains 850 scanned assets out of 1,000 registered assets. A missing scan cannot establish a zero finding count.
-- Of 15,000 findings, 525 have unknown overdue status. The 1,562 overdue KEV findings count recorded asset-CVE pairs with both flags true. They do not count distinct CVEs or distinct assets.
+- Of 15,000 findings, 525 have unknown overdue status. The 1,512 overdue KEV findings count recorded asset-CVE pairs with both flags true. They do not count distinct CVEs or distinct assets.
 
 ## CISA Known Exploited Vulnerabilities
 

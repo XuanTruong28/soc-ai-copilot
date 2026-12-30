@@ -210,12 +210,12 @@ def test_live_all_43_measure_bindings(execute, fid, mid):
     [
         ("findings", "finding_count", 15000),
         ("findings", "affected_asset_count", 810),
-        ("findings", "distinct_cve_count", 8371),
+        ("findings", "distinct_cve_count", 8324),
         ("findings", "kev_finding_count", 3000),
-        ("findings", "overdue_finding_count", 6455),
+        ("findings", "overdue_finding_count", 6524),
         ("findings", "unknown_overdue_count", 525),
         ("findings", "missing_cvss_count", 525),
-        ("findings", "unresolved_finding_count", 8997),
+        ("findings", "unresolved_finding_count", 8966),
         ("assets", "asset_count", 1000),
         ("assets", "scanned_asset_count", 850),
         ("assets", "unscanned_asset_count", 150),
@@ -253,7 +253,7 @@ def test_kev_overdue(execute):
         ),
     )
 
-    assert int(rows[0]["finding_count"]) == 1562
+    assert int(rows[0]["finding_count"]) == 1512
 
 
 def test_missing_filter_delta(execute):
@@ -275,7 +275,7 @@ def test_missing_filter_delta(execute):
     assert (
         int(first[0]["finding_count"])
         - int(second[0]["finding_count"])
-    ) == 4893
+    ) == 5012
 
 
 def test_shared_measure_conditions(execute):
@@ -290,7 +290,7 @@ def test_shared_measure_conditions(execute):
 
     assert int(rows[0]["finding_count"]) == 15000
     assert int(rows[0]["kev_finding_count"]) == 3000
-    assert int(rows[0]["overdue_finding_count"]) == 6455
+    assert int(rows[0]["overdue_finding_count"]) == 6524
 
 
 def test_scan_ratio(execute):
@@ -442,7 +442,7 @@ def test_compound_status(execute):
         filters=(Filter("status", "eq", "chưa vá"),),
     )
 
-    assert int(rows[0]["finding_count"]) == 8997
+    assert int(rows[0]["finding_count"]) == 8966
 
 
 def test_multi_hop_join(execute):
@@ -513,4 +513,4 @@ def test_top_five(execute):
 
     assert len(rows) == 5
     assert counts == sorted(counts, reverse=True)
-    assert counts[0] == 124
+    assert counts[0] == 129

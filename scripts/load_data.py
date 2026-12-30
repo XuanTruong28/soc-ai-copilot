@@ -41,9 +41,9 @@ V2 = {
     "dim_pnl":
         "f6fa366097dab01e76de6877b89536effbba195acc1266599fd37c1e2f3e2408",
     "dim_asset":
-        "2ce0a55e7c3b9fb066c0a9d1363d20d4ed5d2e13ba098f3da62f1248a1a7af0f",
+        "febc269edbcdf26eea2c7125d68ec8c201d53080ae6f8add32ced785220c573e",
     "fact_findings":
-        "2d5dc762dbad9fce87dfbeee9916b2fcda16f6b0d5bfaaa90bbd8f944a46c9be",
+        "ef42682dab82196bf8129db5a0559b80ec35337d735dc00668d1bddba4eea57d",
 }
 
 
@@ -217,7 +217,7 @@ def source(name):
 
         metrics = {
             "unique_cves": (
-                df["cve_id"].n_unique(), 8371
+                df["cve_id"].n_unique(), 8324
             ),
             "affected_assets": (
                 df["asset_id"].n_unique(), 810
@@ -229,7 +229,7 @@ def source(name):
                 df["cvss_score"].null_count(), 525
             ),
             "overdue": (
-                df["is_overdue"].sum(), 6455
+                df["is_overdue"].sum(), 6524
             ),
             "unknown_overdue": (
                 df["is_overdue"].null_count(), 525
