@@ -29,6 +29,8 @@ và độ phủ. Có spec không đồng nghĩa có dữ liệu thực thi. Khi 
 cần nêu phần thiếu hoặc dùng nguồn tương đương đã có căn cứ.
 Câu mơ hồ cần hỏi lại. Không suy ra số 0 từ thiếu dữ liệu.
 
+<a id="fact-selection-experiment"></a>
+
 ## Trình tự thí nghiệm chọn fact
 
 1. Đo truy hồi trên tập cải tiến trước, chưa cần LLM trả lời.
