@@ -7,9 +7,9 @@ services:
 
   clickhouse:
 
-    image: ${CLICKHOUSE_IMAGE:?CLICKHOUSE_IMAGE is required}
+    image: ${CLICKHOUSE_IMAGE:-clickhouse/clickhouse-server@sha256:30aaf1793584875cc525690af0bb7c8efe96523fc1346e03a29fd9345e1a292d}
 
-    pull_policy: never
+    pull_policy: missing
 
     container_name: soc-clickhouse
 

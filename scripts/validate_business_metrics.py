@@ -53,9 +53,9 @@ V2_HASHES = {
     "dim_pnl":
         "f6fa366097dab01e76de6877b89536effbba195acc1266599fd37c1e2f3e2408",
     "dim_asset":
-        "2ce0a55e7c3b9fb066c0a9d1363d20d4ed5d2e13ba098f3da62f1248a1a7af0f",
+        "febc269edbcdf26eea2c7125d68ec8c201d53080ae6f8add32ced785220c573e",
     "fact_findings":
-        "2d5dc762dbad9fce87dfbeee9916b2fcda16f6b0d5bfaaa90bbd8f944a46c9be",
+        "ef42682dab82196bf8129db5a0559b80ec35337d735dc00668d1bddba4eea57d",
 }
 
 
@@ -1368,7 +1368,7 @@ def main():
         ),
         "findings": (15000, findings.height),
         "distinct_cves": (
-            8371,
+            8324,
             findings["cve_id"].n_unique(),
         ),
         "kev_findings": (3000, kev_findings.height),
@@ -1376,7 +1376,7 @@ def main():
             525,
             findings["cvss_score"].null_count(),
         ),
-        "overdue_findings": (6455, overdue.height),
+        "overdue_findings": (6524, overdue.height),
         "unknown_overdue": (525, unknown_overdue.height),
     }
 

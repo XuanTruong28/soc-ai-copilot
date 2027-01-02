@@ -5,7 +5,31 @@
 Run commands from the repository root in PowerShell. Keep credentials, raw inputs and local reports outside version control.
 
 - **Existing populated warehouse:** Start Docker Desktop. If the service is stopped, see [Start the warehouse](#start-the-warehouse). Go directly to the [reference query](#run-a-verified-example) or [regression checks](#reproduce-the-regression-checks). Skip data preparation and provisioning.
-- **New installation:** Use a separate environment and the original frozen inputs. The steps below include manual SQL provisioning. A fully automated rebuild has yet to be verified. The setup and download placeholders do not rebuild the system.
+- **New installation:** Use a separate environment and the original frozen inputs. The steps below include manual SQL provisioning. Use the isolated rebuild below with the frozen inputs and existing local image.
+
+## Primary-first regression on Ubuntu WSL
+
+Reference server version **26.12.5.12**, Linux amd64. The public digest fixes
+the exact artifact. A local alias or an existing container is unnecessary.
+Use Python 3.12 with requirements.txt installed in .venv-wsl, local Docker
+and the frozen input files. Check the prerequisites below before the rebuild.
+
+```bash
+IMAGE='clickhouse/clickhouse-server@sha256:30aaf1793584875cc525690af0bb7c8efe96523fc1346e03a29fd9345e1a292d'
+docker pull --platform linux/amd64 "$IMAGE"
+.venv-wsl/bin/python -I -B scripts/rebuild_week1.py
+.venv-wsl/bin/python -I -B scripts/rebuild_week1.py --run --image "$IMAGE"
+```
+
+The first Python command checks the input files. The second rebuilds an
+isolated warehouse with an ephemeral loopback port and removes that container
+after the checks. Expect 682 passing tests without skips. Save the test summary,
+image ID, Git commit and date from a separate machine before claiming portability.
+
+The original Week 1 database has 6,455 overdue and 1,562 overdue KEV findings.
+The current tests require regenerated Synthetic V2 primary-first data (6,524
+and 1,512). The frozen input snapshot is unchanged. Do not use the Week 1
+database for the updated regression. See [evaluation](evaluation.md).
 
 ## Prerequisites
 
@@ -30,27 +54,29 @@ Configure local credentials before starting the warehouse.
 
 Do not commit the local environment file.
 
-The original frozen configuration is stored locally at
-configs/synthetic.yaml.
-
-A sanitized template is available at
-configs/synthetic.example.yaml.
-
-The template may have a different byte-level checksum because
-comments have been sanitized.
-
-Do not overwrite a validated frozen configuration.
+The rebuild checks the exact bytes of configs/synthetic.yaml or, when absent,
+configs/synthetic.example.yaml. A sanitized template can have different bytes.
+If the check fails, obtain the authorized frozen configuration and the exact
+inputs in data/manifest.json. Do not change expected hashes to bypass validation.
 
 ## Start the warehouse
 
-The current local environment uses a preloaded Docker image.
+For a new persistent installation only, set credentials in a local .env copied
+from .env.example. Existing .env files or exported CLICKHOUSE_IMAGE variables
+can override the public default. Review them locally before any recreation.
+For a new Linux amd64 host with the prerequisites above, use PowerShell:
 
-    docker compose config --quiet
-    docker compose up -d --pull never --wait --wait-timeout 120
-    docker compose ps
+```powershell
+$env:CLICKHOUSE_IMAGE = "clickhouse/clickhouse-server@sha256:30aaf1793584875cc525690af0bb7c8efe96523fc1346e03a29fd9345e1a292d"
+docker pull --platform linux/amd64 $env:CLICKHOUSE_IMAGE
+docker compose config --quiet
+docker compose up -d --wait --wait-timeout 120 clickhouse
+docker compose ps
+```
 
-A new machine must first obtain the compatible image and tag
-expected by the Compose configuration.
+This starts a service. A new empty service still requires the data and
+provisioning steps below. For an already populated warehouse use the
+matching reference checks only.
 
 ## Validate frozen source data
 
@@ -114,7 +140,7 @@ through version control.
 
 How many recorded asset–CVE pairs were overdue and listed in KEV on the synthetic snapshot date, 25 December 2026?
 
-Run the following from the repository root in PowerShell. These commands assume the existing Python 3.12 virtual environment, a configured local `.env` and a populated warehouse. For a new machine, start with the [prerequisites](#prerequisites). Rebuilding requires the frozen inputs and provisioning steps. The empty setup and download scripts do not perform those steps yet.
+Run the following from the repository root in PowerShell. These commands assume the existing Python 3.12 virtual environment, a configured local `.env` and a populated warehouse. For a new machine, start with the [prerequisites](#prerequisites). Rebuilding requires the frozen inputs and provisioning steps. download_data.py checks/imports files. setup.py is a placeholder.
 
 ```powershell
 docker compose ps
@@ -126,7 +152,7 @@ sys.path.insert(0, str(Path.cwd()))
 from semantic_layer.executor import QueryExecutor
 from semantic_layer.models import ExecutionStatus, Filter, SemanticQuery
 
-executor = QueryExecutor(dataset_version="soc-week1-v1")
+executor = QueryExecutor(dataset_version="synthetic-v2-primary-first")
 overdue = Filter("is_overdue", "eq", True)
 kev = Filter("is_kev", "eq", True)
 
@@ -144,13 +170,13 @@ all_overdue = count((overdue,))
 print("Overdue KEV findings:", both)
 print("All overdue findings:", all_overdue)
 print("Difference:", all_overdue - both)
-if (both, all_overdue) != (1562, 6455):
+if (both, all_overdue) != (1512, 6524):
     raise SystemExit("Check the dataset version and counting scope")
 '@ | & $python -I -B -
 if ($LASTEXITCODE -ne 0) { throw "Reference query failed" }
 ```
 
-The reference answer is **1,562 findings**. Each finding represents one CVE on one asset. An affected CVE may appear on several assets. Removing the KEV condition returns 6,455 findings, adding 4,893 outside the requested scope. Both queries are valid. The caller must decide which one matches the question.
+The reference answer is **1,512 findings**. Each finding represents one CVE on one asset. An affected CVE may appear on several assets. Removing the KEV condition returns 6,524 findings, adding 5,012 outside the requested scope. Both queries are valid. The caller must decide which one matches the question.
 
 The count covers recorded findings with both flags true. Only 850 of 1,000 assets were scanned, and 525 findings have unknown overdue status. KEV membership alone cannot establish active exploitation on a particular asset.
 
@@ -179,3 +205,12 @@ if ($LASTEXITCODE -ne 0) { throw "Regression failed" }
 | **Total** | **653** | **0 failures and 0 skips** |
 
 Compare the collected and skipped counts as well as the exit code. The historical run took 10.00 seconds in pytest. Its local report is `experiments/results/step_10_8_5_regression_20261227_152521_002945.json`. The commands above rerun tests without recreating that checkpoint report. These checks do not measure model accuracy.
+
+<!-- SOC31C -->
+## Week 2 checkpoint
+
+See the [current evaluation protocol](evaluation.md#fact-selection-experiment) and [Week 2 validation](verification.md). The original data/validation_summary.json must be interpreted with its input version. Cross-machine setup remains unverified.
+<!-- /SOC31C -->
+
+
+[Kiểm chứng trên máy mới](verification.md). Mẫu .env.example để trống mật khẩu. Tự đặt giá trị riêng nếu chạy Compose.

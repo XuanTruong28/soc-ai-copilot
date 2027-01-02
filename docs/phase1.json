@@ -1,0 +1,27 @@
+{
+  "added_pairs": 13975,
+  "changed_score": 17107,
+  "changed_severity": 10202,
+  "config_hash": "78c1b7b8cc947e0b354aa9b1127bdf4de9a2a95f12ad062e26617f99365ff60c",
+  "kind": "sanitized_phase1_extract",
+  "manifest_hash": "e735fbae046cea209da30c35300b605da5a7041334c24a63b818902b20d165cd",
+  "original_sha256": "53ced613bb08825dd859e7eef11eae86a14eddbb2398e7be3c454ede9a7ca157",
+  "primary_first_regenerated": {
+    "findings": 15000,
+    "overdue": 6524,
+    "overdue_kev": 1512
+  },
+  "primary_first_same_pairs": {
+    "findings": 15000,
+    "overdue": 6485,
+    "overdue_kev": 1558
+  },
+  "removed_pairs": 13975,
+  "seed": 42,
+  "snapshot": "2026-12-25",
+  "week1": {
+    "findings": 15000,
+    "overdue": 6455,
+    "overdue_kev": 1562
+  }
+}

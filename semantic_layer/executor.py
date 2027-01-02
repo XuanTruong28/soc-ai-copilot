@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 from dotenv import dotenv_values
 
 from .compiler import SemanticSQLCompiler, CompilationError
-from .validator import SemanticValidationError
+from .validator import SemanticValidationError, ClarificationRequired
 from .models import (SemanticQuery, SemanticResult, QueryEvidence, Diagnostic,
                      DiagnosticCode, ExecutionStatus as Status, AnswerStatus)
 
@@ -111,6 +111,30 @@ class QueryExecutor:
             cap = min(1000, int(info["cap"]))
             if not 1 <= query.limit <= cap:
                 raise _Failure(Status.RESOURCE_LIMIT)
+            if query.filters:
+                for field, sql, values in self._compiler.value_probes(valid):
+                    probe = self._post(sql, values, str(uuid.uuid4()))
+                    if len(probe) != 1 or not isinstance(probe[0], dict):
+                        raise _Failure(Status.EXECUTION_ERROR)
+                    row = probe[0]
+                    total = int(row["total"])
+                    flags = [row[f"v{i}"] for i in range(len(values))]
+                    if total < 0 or any(v not in (0, 1) for v in flags):
+                        raise _Failure(Status.EXECUTION_ERROR)
+                    if not total:
+                        note = Diagnostic(DiagnosticCode.NO_DATA_COVERAGE,
+                                          "Không có dữ liệu để kiểm tra giá trị lọc.", field)
+                        return SemanticResult(query, Status.NOT_EXECUTED,
+                            answer_status=AnswerStatus.INSUFFICIENT_DATA,
+                            diagnostics=(note,), execution_ms=elapsed())
+                    if not all(flags):
+                        missing = values[f"p{flags.index(0)}"]
+                        note = Diagnostic(DiagnosticCode.INVALID_VALUE,
+                            f"Không tìm thấy giá trị cho {field} trong dữ liệu tham chiếu. "
+                            f"Vui lòng kiểm tra lại {missing[:80]!r}.", field)
+                        return SemanticResult(query, Status.VALIDATION_ERROR,
+                            answer_status=AnswerStatus.NEED_CLARIFICATION,
+                            diagnostics=(note,), execution_ms=elapsed())
             params = dict(plan.parameters)
             tail = re.search(r"LIMIT \{(p[0-9]+):UInt64\}\s*$", plan.sql)
             if not tail or params.get(tail[1]) != query.limit:
@@ -138,8 +162,26 @@ class QueryExecutor:
             return SemanticResult(query, Status.SUCCESS, rows=rows[:query.limit],
                                   truncated=extra, diagnostics=notes,
                                   evidence=evidence, execution_ms=elapsed())
-        except SemanticValidationError:
-            status = Status.VALIDATION_ERROR
+        except SemanticValidationError as exc:
+            clarify = isinstance(exc, ClarificationRequired)
+            code = exc.code.value
+            category = {
+                "INVALID_MEASURE": "UNKNOWN_MEASURE",
+                "INVALID_DIMENSION": "UNKNOWN_DIMENSION",
+                "INVALID_JOIN": "INVALID_RELATIONSHIP",
+                "INVALID_TIME": "WRONG_TIME_RANGE",
+                "CONFLICTING_FILTERS": "WRONG_FILTER",
+            }.get(code, code)
+            diagnostic = (DiagnosticCode.AMBIGUOUS_QUERY if clarify else
+                          DiagnosticCode.__members__.get(category, DiagnosticCode.INVALID_VALUE))
+            message = exc.message
+            if clarify and exc.field == "status" and query.fact in {
+                    "tickets", "ticket_events", "ticket_snapshot"}:
+                message = "Bạn muốn tính ticket New, Active hay một trạng thái Awaiting cụ thể?"
+            note = Diagnostic(diagnostic, f"[{code}] {message}", exc.field)
+            return SemanticResult(query, Status.VALIDATION_ERROR,
+                answer_status=AnswerStatus.NEED_CLARIFICATION if clarify else AnswerStatus.ERROR,
+                diagnostics=(note,), execution_ms=elapsed())
         except CompilationError:
             status = Status.COMPILATION_ERROR
         except _Failure as exc:

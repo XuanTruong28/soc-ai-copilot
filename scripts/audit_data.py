@@ -1703,7 +1703,7 @@ def audit_distribution(t, generation):
 
     check(
         "Expected active V2 unique CVEs",
-        stats["unique_cves"] == 8371
+        stats["unique_cves"] == 8324
     )
 
     if by_asset.min() > 5:
@@ -1964,8 +1964,8 @@ def reconcile_nvd(t):
                         )
 
                         choices.append((
-                            rank,
                             entry.get("type") != "Primary",
+                            rank,
                             str(entry.get("source", "")),
                             position,
                             float(data["baseScore"]),

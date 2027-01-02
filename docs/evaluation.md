@@ -1,3 +1,5 @@
+> Bản kiểm chứng tuần 1. Xem [quy trình và số liệu sau sửa](verification.md). Phần dưới ghi kế hoạch và số liệu lịch sử khi nộp tuần 1.
+
 # Evaluation Methodology
 
 ## Objective

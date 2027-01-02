@@ -22,6 +22,10 @@ from .models import (
 )
 
 
+# Use the same comparison rules before conflict / IN checks and in SQL.
+CASE_INSENSITIVE_FIELDS = frozenset({"vendor", "product", "hostname", "pnl_id"})
+
+
 class ValidationCode(str, Enum):
     INVALID_QUERY = "INVALID_QUERY"
     CONTRACT_VERSION = "CONTRACT_VERSION"
@@ -327,6 +331,9 @@ def _scalar(binding, value, dimension):
             dimension,
         )
 
+    if dimension in CASE_INSENSITIVE_FIELDS and binding.get("value_mode") == "open":
+        value = value.strip().lower()
+
     if binding.get("normalization") == "uppercase":
         value = value.strip().upper()
 
@@ -603,6 +610,13 @@ class SemanticQueryValidator:
                     "Time range must have start < end_exclusive",
                     did,
                 )
+
+            # A single month-end snapshot is already at the requested grain.
+            if (span.grain is not None and did not in query.dimensions
+                    and not (monthly and did == snapshot)):
+                _fail(ValidationCode.INVALID_TIME,
+                      f"Thêm {did} vào dimensions để nhóm theo {_enum_value(span.grain)}, "
+                      "hoặc bỏ grain nếu chỉ cần tổng.", did)
 
             if monthly and did == snapshot:
                 grain = _enum_value(getattr(span, "grain", None))

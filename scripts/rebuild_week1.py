@@ -28,7 +28,11 @@ def inputs():
     require(m.get("snapshot_id") == "soc-week1-v1" and m.get("frozen") is True
             and m.get("total_raw_records") == 781551 and len(m["sources"]) == 6,
             "Unexpected snapshot")
-    paths = [manifest, ROOT/"configs/synthetic.example.yaml", ROOT/"warehouse/views.sql"]
+    cfg = ROOT/"configs/synthetic.yaml"
+    if not cfg.is_file():
+        cfg = ROOT/"configs/synthetic.example.yaml"
+    require(cfg.is_file() and hashlib.sha256(cfg.read_bytes()).hexdigest()=="7af79aeeaa282104e528cf296e05f64153c3677cf12d3bdc4390c82979be0f8a", "Use Phase 1 seed-42 configuration")
+    paths = [manifest, cfg, ROOT/"warehouse/views.sql"]
     paths += [ROOT/"scripts"/(step+".py") for step in STEPS+DB_STEPS]
     raw = set()
     for meta in m["sources"].values():
@@ -54,7 +58,8 @@ def prepare(work, files, name):
                 dest=work/p.relative_to(ROOT)
                 dest.parent.mkdir(exist_ok=True,parents=True)
                 shutil.copyfile(p,dest)
-    shutil.copyfile(work/"configs/synthetic.example.yaml",work/"configs/synthetic.yaml")
+    if not (work/"configs/synthetic.yaml").exists():
+        shutil.copyfile(work/"configs/synthetic.example.yaml",work/"configs/synthetic.yaml")
     for step in ["load_data","validate_ticket_snapshot"]:
         p=work/"scripts"/(step+".py")
         body=p.read_bytes()
@@ -72,7 +77,7 @@ def run(work,image):
     require(bool(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:/@-]*",image)), "Supply --image or CLICKHOUSE_IMAGE")
     image_id=docker("image","inspect","--format","{{.Id}}",image)
     print("Local image",image_id,flush=True)
-    name="soc-w1-"+secrets.token_hex(6)
+    name="soc-cvss-"+secrets.token_hex(6)
     prepare(work,files,name)
     child={k:v for k,v in os.environ.items() if not k.startswith(("CLICKHOUSE_","SOC_","PYTEST_"))}
     def step(title,*args):
@@ -80,6 +85,13 @@ def run(work,image):
         subprocess.run(PY+["scripts/"+title+".py",*args],cwd=work,env=child,check=True)
     for title in STEPS:
         step(title)
+        if title == 'generate_assets':
+            expected = {'dim_pnl': 'f6fa366097dab01e76de6877b89536effbba195acc1266599fd37c1e2f3e2408', 'dim_asset': 'febc269edbcdf26eea2c7125d68ec8c201d53080ae6f8add32ced785220c573e', 'fact_findings': 'ef42682dab82196bf8129db5a0559b80ec35337d735dc00668d1bddba4eea57d'}
+            for table, digest in expected.items():
+                parquet = work/'data/synthetic/v2'/(table+'.parquet')
+                actual = hashlib.sha256(parquet.read_bytes()).hexdigest()
+                require(actual == digest, f'[FAIL] {table}: expected {digest}, rebuilt {actual}')
+                print('[CHECKSUM PASS]', table, actual, flush=True)
     admin=secrets.token_hex(24)
     settings=dict(CLICKHOUSE_HOST="127.0.0.1",CLICKHOUSE_DATABASE="soc_warehouse",
         CLICKHOUSE_ADMIN_USER="soc_admin",CLICKHOUSE_ADMIN_PASSWORD=admin,
@@ -121,11 +133,11 @@ raise SystemExit(pytest.main(['tests/unit','tests/integration','-q','--tb=short'
         subprocess.run(PY+["-c",code],cwd=work,env=child,check=True)
         import xml.etree.ElementTree as ET
         cases=ET.parse(work/"results.xml").findall(".//testcase")
-        require(len(cases)==653 and not any(c.find("skipped") is not None for c in cases),
+        require(len(cases)==682 and not any(c.find("skipped") is not None for c in cases),
                 "Review changed test count or skips")
     finally:
         docker("stop",cid)
-    print("REBUILD PASS | 653 tests | temporary warehouse stopped")
+    print("REBUILD PASS | 682 tests | temporary warehouse stopped")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

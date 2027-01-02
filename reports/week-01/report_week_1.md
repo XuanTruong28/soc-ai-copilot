@@ -58,3 +58,23 @@ Script đã sinh lại dữ liệu V2, nạp và xác minh 1.260.943 dòng trên
 
 1. Nếu một đơn vị mới quét một phần tài sản, người dùng có muốn nhận số liệu trong phạm vi đã quét kèm cảnh báo, hay chỉ nhận thông báo chưa đủ dữ liệu để kết luận?
 2. Khi người dùng hỏi “lỗ hổng đang bị khai thác”, có thể dùng KEV làm tiêu chí mặc định trong phạm vi bài nghiên cứu hay cần hỏi lại xem họ muốn biết máy nào có bằng chứng bị khai thác thực tế? Hai cách hiểu này cần dữ liệu khác nhau.
+
+
+## Sơ đồ kiến trúc và luồng xử lý dữ liệu
+
+```mermaid
+flowchart TD
+    A["NVD"] --> E["Kiểm tra và chuẩn hóa dữ liệu"]
+    B["CISA KEV"] --> E
+    C["FIRST EPSS"] --> E
+    D["UCI Ticket"] --> E
+    E --> F["Dữ liệu đã xử lý"]
+    F --> G["Sinh tài sản và finding giả lập"]
+    F --> H["ClickHouse"]
+    G --> H
+    I["Yêu cầu truy vấn có cấu trúc"] --> J["Semantic Layer"]
+    J --> K["Kiểm tra và sinh SQL"]
+    K --> L["Thực thi truy vấn chỉ đọc"]
+    H --> L
+    L --> M["Kết quả nghiệp vụ SOC"]
+```
