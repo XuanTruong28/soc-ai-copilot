@@ -1,0 +1,33 @@
+{
+  "kind": "historical_workbook_extract",
+  "source": "SOC_Bias_phase34d.xlsx",
+  "source_sha256": "d40a2b22c685292af9bfd87a0e0239651e7aced32cdcc827fbc11d8ee4e717d6",
+  "source_sheet": "02 BM25",
+  "question_version": "Dev24 V3",
+  "catalog_version": "2.2G",
+  "eligible_intents": 16,
+  "eligible_phrasings": 32,
+  "excluded_behavior_intents": 8,
+  "mode": "uniform",
+  "results": [
+    {
+      "catalog_size": 200,
+      "hit_at_5": 31,
+      "both_phrasings_hit_intents": 15,
+      "all_required_sources": 28,
+      "denominator": 32
+    },
+    {
+      "catalog_size": 1000,
+      "hit_at_5": 31,
+      "both_phrasings_hit_intents": 15,
+      "all_required_sources": 27,
+      "denominator": 32
+    }
+  ],
+  "limits": [
+    "Extracted from supplied workbook; not rerun during clean SQL verification",
+    "Retrieval results are not agent answer accuracy",
+    "Dev was adjusted after BM25 observations; acceptance was viewed during quality review"
+  ]
+}

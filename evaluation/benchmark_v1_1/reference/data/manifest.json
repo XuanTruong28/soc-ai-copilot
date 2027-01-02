@@ -1,0 +1,17 @@
+{
+  "acceptance": 16,
+  "catalog": "d87304e52fd3948a2a426ef690b02165a4837f34a73dfd2c1b76a24df2d411ff",
+  "development": 24,
+  "mentor": "pending",
+  "sha256": {
+    "README.md": "8a55f17408ba0298419e3b5b3756f1d3b6b09eba546ac04ac48f16db7dc7306a",
+    "acceptance/questions.jsonl": "3b14d75d0df3feab1a2b24449d48e61306c6512cfd70553a036d4a98ebc28034",
+    "equivalence_evidence.json": "d9da4081e5787ac0555d5cd921a3e218c058ce5ad7981404cde1c08d9e27f2a6",
+    "ground_truth.jsonl": "9338933df28c4fb9866aff60b22ab4b752f283b02584a97c8b7290fe82a23bf1",
+    "prompt_key.json": "d9b921ecdfbf3bde1e9591cdbca108f85b6b0c57e9257b564902249c4380675d",
+    "public_manifest.json": "c3a55f0a669065c7938ad372645a78a6533369e76bee7fae2cd8b0710c9677cc",
+    "review.json": "c7098e75faa27d7ec9a330e28b44c868bb71fae6618cc1099569696abe3a59da",
+    "source_routes.json": "6aa2554a8b10970bdaf7c1e83d80a9f0c31fd352d5203e273def0b689ad5f147"
+  },
+  "version": "1.1"
+}

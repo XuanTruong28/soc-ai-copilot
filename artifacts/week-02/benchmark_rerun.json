@@ -1,0 +1,29 @@
+{
+  "benchmark": "benchmark_v1_1",
+  "benchmark_version": "1.1",
+  "catalog_sha256": "d87304e52fd3948a2a426ef690b02165a4837f34a73dfd2c1b76a24df2d411ff",
+  "date_utc": "2027-01-02",
+  "database": "soc-clickhouse-week2",
+  "dataset": "synthetic-v2-primary-first",
+  "ground_truth_rows": 40,
+  "answer_rows": 28,
+  "behavior_rows": 12,
+  "matched": 28,
+  "mismatched": 0,
+  "checks": {
+    "manifest_sha256": "pass",
+    "sql_sha256": "pass",
+    "rerun": "28/28"
+  },
+  "metrics": {
+    "at_snapshot": 15000,
+    "distinct_cves": 8324,
+    "findings": 15000,
+    "overdue": 6524,
+    "overdue_kev": 1512,
+    "unknown_overdue": 525
+  },
+  "other_machine": "pending",
+  "mentor": "pending",
+  "source": "terminal output in the working session; no log file kept"
+}

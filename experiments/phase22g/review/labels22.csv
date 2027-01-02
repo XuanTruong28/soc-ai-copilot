@@ -1,0 +1,23 @@
+﻿ID,Fact,Nhãn mentor,Nhãn hiển thị,Quyết định,Lý do
+513ea21f9b50093f,ai_tool_request_data_class,Yêu cầu dùng dịch vụ AI – Data classes,Yêu cầu dùng dịch vụ AI · loại dữ liệu,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+a61107ab9dffbf6b,server_sources,Máy chủ – Sources,Máy chủ · nguồn phát hiện,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+a5092e300983e975,saas_discovery_source,Dịch vụ ngoài danh mục – Sources,Dịch vụ ngoài danh mục · nguồn phát hiện,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+89c32f6f5e56fd76,user_account_mfa_factor,Tài khoản – MFA factors,Tài khoản · yếu tố MFA,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+7f6aa22d6bb307da,net_device_sources,Thiết bị mạng – Sources,Thiết bị mạng · nguồn phát hiện,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+03c4dd14678fb2fd,sec_ticket_history,Lịch sử cập nhật ticket,Chuyển trạng thái ticket bảo mật,Giữ cả hai,Tên hiển thị mô tả chuyển trạng thái đúng hạt. Giữ tên gốc làm bí danh.
+b74092b9cb19628a,pentest_engagement_tool,Yêu cầu pentest – Tools,Yêu cầu pentest · công cụ,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+58ac28e3691e3365,plant_device_data_sources,Tài sản OT – Data sources,Tài sản OT · nguồn dữ liệu,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+efd68625a513f41f,risk_item_control,Sổ đăng ký rủi ro – Controls,Sổ đăng ký rủi ro · biện pháp kiểm soát,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+b8041494d681802d,risk_item_asset,Sổ đăng ký rủi ro – Assets,Sổ đăng ký rủi ro · tài sản,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+3a41745792d289bb,sw_install_source,Phần mềm cài trên máy chủ – Sources,Phần mềm cài trên máy chủ · nguồn cài đặt,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+9c55283a76b752b0,cloud_resource_tags,Tài nguyên cloud – Tags,Tài nguyên cloud · thẻ,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+f1a0685dc1ccd2fc,workstation_sources,Máy trạm – Sources,Máy trạm · nguồn phát hiện,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+e610d16d942a07d5,server_ip_addresses,Máy chủ – IP,Máy chủ · địa chỉ IP,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+19b8c7a93aaef52b,cloud_misconfig_framework,Cấu hình sai trên cloud – Framework,Cấu hình sai trên cloud · khung kiểm soát,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+95e7426e6c8b10b8,pipeline_vuln_branch,Lỗ hổng từ quét CI/CD – Branches,Lỗ hổng từ quét CI/CD · nhánh mã nguồn,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+277cbd87d8cc1ad7,sec_ticket_label,Ticket – Label,Ticket · nhãn,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+c583e3397b5a2d38,server_owner_teams,Máy chủ – Owner team,Máy chủ · nhóm sở hữu,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+f616a1f5553d3610,infra_vuln_ticket_ids,Lỗ hổng hạ tầng – Ticket,Lỗ hổng hạ tầng · ticket,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+2355fb233116c950,pentest_engagement_scope_item,Yêu cầu pentest – Scope,Yêu cầu pentest · hạng mục phạm vi,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+ebad69bdb3ef16db,saas_discovery_destination_country,Dịch vụ ngoài danh mục – Countries,Dịch vụ ngoài danh mục · quốc gia đích,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.
+52406e4b9b0d99ee,infra_vuln_cve,Lỗ hổng hạ tầng – CVE,Lỗ hổng hạ tầng · mã CVE,Giữ cả hai,Tên Việt hóa của fact con. Đếm phần tử và đếm gốc riêng theo measure.

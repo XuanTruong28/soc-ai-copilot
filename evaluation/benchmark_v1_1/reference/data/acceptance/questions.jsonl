@@ -1,0 +1,32 @@
+{"id":"7ae3af4863fe188a","text":"Kỳ này đếm cặp máy và CVE thuộc KEV đã quá hạn theo môi trường. Bỏ nhóm rỗng, xếp tên tăng."}
+{"id":"9cf2950a3fbcc0ac","text":"Trong các CVE vào KEV năm 2024, bản đã tải ghi nhận mấy mã từng được dùng trong ransomware?"}
+{"id":"81aab19085dfbe6d","text":"Khi lập báo cáo tháng 5/2016, tôi cần số phiếu mà nhóm xem là đang mở. Con số đó là bao nhiêu?"}
+{"id":"9052c1f48138a09e","text":"Kỳ mới nhất, mấy phát hiện đủ ngày nhưng hạn xử lý lại trước ngày phát hiện?"}
+{"id":"2bbc7239fd0413c0","text":"Trong kỳ kiểm kê mới nhất, lấy 5 phát hiện đang ở trạng thái OPEN được phát hiện sớm nhất. Trả ngày, mã máy và mã CVE. Cùng ngày thì xếp theo mã máy rồi mã CVE tăng dần."}
+{"id":"6b93c6e1245a7157","text":"Theo bản ghi cuối của từng phiếu hỗ trợ, có bao nhiêu phiếu có mức ảnh hưởng cao và được ghi nhận không đạt SLA?"}
+{"id":"a8f1585a30a58b96","text":"Trong số mã CISA bổ sung vào KEV năm 2024, bao nhiêu mã được ghi nhận đã được dùng trong chiến dịch ransomware theo bản hiện có?"}
+{"id":"b738733992b7baa2","text":"Trong kỳ kiểm kê gần nhất của PNL05, có bao nhiêu máy được đánh dấu đã hoàn tất quét?"}
+{"id":"3c3d06b39b9470c2","text":"Tháng 4/2016 UTC có mấy lượt cập nhật ở trạng thái Awaiting User Info, kể cả lặp phiếu?"}
+{"id":"edfd1cd00b84c13c","text":"Cuối tháng 4/2016 UTC, lấy 5 mã phiếu lớn nhất còn Awaiting User Info, xếp giảm."}
+{"id":"83875893d726dd09","text":"Tháng 5/2016 có mấy phiếu đang mở?"}
+{"id":"d58bc58ee9237150","text":"Khi chốt sổ tháng 4/2016 theo UTC, những phiếu nào đang chờ người dùng cung cấp thông tin? Lấy tối đa 5 mã phiếu lớn nhất theo thứ tự giảm dần."}
+{"id":"1904642aa565a90e","text":"Bản cuối có mấy phiếu ảnh hưởng cao bị trượt SLA?"}
+{"id":"9eda852c04e94fe3","text":"Tháng 5/2016 UTC, 2 ngày bận nhất theo lượt cập nhật phiếu, kèm số lượt. Hòa ưu tiên ngày sau."}
+{"id":"cad8e500c03d4039","text":"Trong tháng 5/2016 UTC, hai ngày nào có nhiều lượt cập nhật phiếu nhất? Ghi số lượt mỗi ngày, nếu bằng nhau lấy ngày muộn hơn."}
+{"id":"17e42288e0f00b1f","text":"Trong kỳ kiểm kê gần nhất, bao nhiêu máy production có chứng chỉ TLS sẽ hết hạn trong vòng 30 ngày tiếp theo?"}
+{"id":"9182860ddb7ecee4","text":"Phiếu mở tháng 4/2016 có mấy phiếu được người gửi chấm 5/5 sau khi đóng?"}
+{"id":"b3f2146dafe4226e","text":"Ở kỳ mới nhất, mỗi môi trường có bao nhiêu phát hiện vừa thuộc KEV vừa quá hạn? Chỉ liệt kê môi trường có phát sinh, theo tên môi trường tăng dần."}
+{"id":"8b8782330bf60f6f","text":"Kỳ này lấy 5 phát hiện OPEN lâu nhất, ghi ngày phát hiện, mã máy, CVE. Xếp tăng theo ba trường đó."}
+{"id":"dc72f5d71de565f2","text":"Kỳ này có mấy cặp máy và CVE đã xử lý xong trên máy được xếp CRITICAL?"}
+{"id":"7a6254bb3e1ee95e","text":"Theo thông tin cuối cùng của các phiếu mở trong tháng 3/2016 UTC, ba danh mục sự cố nào có nhiều phiếu nhất? Bỏ danh mục trống, ghi số phiếu, hòa thì xếp tên tăng dần."}
+{"id":"73b77d618daf732d","text":"Trong số phiếu mở tháng 4/2016, bao nhiêu phiếu được người yêu cầu chấm mức hài lòng 5 trên 5 sau khi đóng?"}
+{"id":"5b091dd8ff330a27","text":"Trong kỳ kiểm kê gần nhất, có bao nhiêu phát hiện đã được xử lý xong trên các máy có độ quan trọng CRITICAL? Tính riêng từng cặp máy và CVE."}
+{"id":"b7e0521a3806ce14","text":"Có mấy máy production sắp hết hạn chứng chỉ TLS trong 30 ngày sau kỳ kiểm kê mới nhất?"}
+{"id":"dab9c3b93e76f0e1","text":"Kỳ này top 3 CVE quá hạn trên nhiều máy nhất, kèm số máy không trùng. Hòa theo mã tăng."}
+{"id":"ad1d3cf08d3f1b0d","text":"PNL01 kỳ này có những máy nào lâu rồi chưa quét lại?"}
+{"id":"46f804ffbbd64b1c","text":"Trong tháng 4/2016 theo UTC, có tổng cộng bao nhiêu lượt cập nhật phiếu ghi nhận trạng thái chờ người dùng bổ sung thông tin? Tính cả các lượt của cùng một phiếu."}
+{"id":"cb986f778c7b439a","text":"Ở lần kiểm kê gần nhất, ba CVE nào có phát hiện quá hạn trên nhiều máy nhất? Kèm số máy riêng của mỗi mã, nếu hòa ưu tiên mã CVE nhỏ hơn."}
+{"id":"cf245ebcf0c7cf2a","text":"PNL05 kỳ này có mấy máy đã quét xong?"}
+{"id":"d707463d463fc9fe","text":"Trong kỳ kiểm kê gần nhất, những máy nào của PNL01 đã quá lâu chưa được quét lại?"}
+{"id":"1eec54bfcfec93b7","text":"Khi kiểm tra chất lượng dữ liệu kỳ gần nhất, có bao nhiêu phát hiện có hạn xử lý sớm hơn ngày phát hiện? Chỉ xét các bản ghi có đủ hai ngày."}
+{"id":"d0d10aa10dafb102","text":"Phiếu mở tháng 3/2016 UTC, top 3 danh mục ở bản cuối theo số phiếu. Bỏ trống, kèm số lượng, hòa theo tên tăng."}

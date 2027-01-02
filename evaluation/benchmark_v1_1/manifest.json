@@ -1,0 +1,12 @@
+{
+  "acceptance": 16,
+  "catalog": "d87304e52fd3948a2a426ef690b02165a4837f34a73dfd2c1b76a24df2d411ff",
+  "development": 24,
+  "mentor": "pending",
+  "sha256": {
+    "README.md": "ba3decf9bc3ead8f810b919390e6227291045877ff52822d57fa816f405b7528",
+    "dev/questions.jsonl": "a429a00bf6e169e91794b9e2f46d3331f243f03fe75e3811e8b540dfa3c6393f",
+    "scoring.md": "5e2fcab82adb0fe0d33dde4558ca1ea3acc18238b93f25cf327d1b9fea5d7247"
+  },
+  "version": "1.1"
+}

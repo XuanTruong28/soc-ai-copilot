@@ -24,3 +24,21 @@ Kiểm tra so khớp không phân biệt hoa thường, giá trị không tồn 
 ## Synthetic configuration
 
 Current template SHA-256 is 7af79aeeaa282104e528cf296e05f64153c3677cf12d3bdc4390c82979be0f8a. Only a comment changed. Earlier evidence retains its original input digest. Use the template from this checkout for independent verification.
+
+## Bộ câu hỏi và kiểm chứng tuần 2
+
+Bộ câu hỏi v1.1 gồm 40 ý với 80 cách diễn đạt. Trên máy phát triển,
+28 truy vấn SQL khớp đáp án trong cả hai lượt, tổng cộng 56/56 lần.
+
+- [Hướng dẫn chạy lại SQL](week2_benchmark_verification.md)
+- [Log chạy trên máy phát triển](../artifacts/week-02/benchmark_rerun_verified.json)
+- [Báo cáo tuần 2](../reports/week-02/report_week_2.md)
+- [Excel để ghi nhận xét](../reports/week-02/SOC_Week2_Benchmark_v1_1_Review.xlsx)
+
+Bộ bàn giao đang chờ kiểm chứng độc lập và nhận xét. Kết quả trên máy
+phát triển không xác nhận hai tiêu chí này đã hoàn thành.
+
+
+## Tự kiểm SQL trên kho dựng mới
+
+Ngày 02/01/2027, kho được dựng lại cách ly từ nguồn đóng băng và 28 SQL chuẩn đều khớp đáp án trong hai lượt (56/56). Container tạm được xóa, active-week2.json không đổi. Lượt này dùng lại môi trường Python hiện có trên máy phát triển, chưa phải kiểm chứng độc lập. Xem [log dựng kho mới](../artifacts/week-02/clean_reproduction.json) và [hướng dẫn](week2_benchmark_verification.md).

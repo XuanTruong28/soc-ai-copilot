@@ -1,0 +1,200 @@
+{"id":"6e800c3b7109d3b7","text":"Tách phiếu con"}
+{"id":"b1dba3b26f7997e5","text":"Ủy nhiệm thẩm định"}
+{"id":"513ea21f9b50093f","text":"Yêu cầu dùng dịch vụ AI · loại dữ liệu"}
+{"id":"aad365b1cae34840","text":"Phân tích tệp đính kèm"}
+{"id":"d07f0ce3fc8b4fea","text":"Nhắc hạn miễn vá"}
+{"id":"44e54ec4b5a6d063","text":"Dịch vụ ngoài danh mục"}
+{"id":"14a4b85884e8243f","text":"Lần phát hành kết luận"}
+{"id":"e4e1dda44424da62","text":"Đánh giá khả năng xảy ra"}
+{"id":"c3e8010611ae9095","text":"Yêu cầu xác minh người dùng"}
+{"id":"5c410e712e35d094","text":"Điều chỉnh liên kết bản ghi CMDB"}
+{"id":"a61107ab9dffbf6b","text":"Máy chủ · nguồn phát hiện"}
+{"id":"53ac819f6c90bc49","text":"Đột biến lưu lượng"}
+{"id":"3387944ea8380baf","text":"Lượt tải đối tượng"}
+{"id":"78f711711df4208d","text":"Thiết bị lạ"}
+{"id":"05f858bfd28afe41","text":"Yêu cầu dùng dịch vụ AI"}
+{"id":"efa975f03357d6a4","text":"Xác nhận an toàn cá nhân"}
+{"id":"a251076dc2ba5855","text":"Xác nhận hết phụ thuộc"}
+{"id":"317a23819deb1c20","text":"Phiên bản phần mềm"}
+{"id":"378e91ccdc9a368d","text":"Xác minh với chủ hệ thống"}
+{"id":"a5092e300983e975","text":"Dịch vụ ngoài danh mục · nguồn phát hiện"}
+{"id":"7d2bb4cc1c7d7115","text":"Ngoại lệ chạy một lần"}
+{"id":"45994d8112f68bde","text":"Phê duyệt phân tích tác động"}
+{"id":"ec216f1bb30862bb","text":"Lỗ hổng hạ tầng"}
+{"id":"6002bbe876eb3cb5","text":"Lịch sử xử lý thiết bị lạ"}
+{"id":"89c32f6f5e56fd76","text":"Tài khoản · yếu tố MFA"}
+{"id":"00913ac73170941b","text":"Yêu cầu quét toàn máy"}
+{"id":"047617623a50a9a0","text":"Thiết lập tin cậy"}
+{"id":"4cdd2c0cf0fe7ce4","text":"Quan sát của giám khảo"}
+{"id":"2dce2169e124bb42","text":"Phê duyệt đường dẫn bảo trì"}
+{"id":"cd95a761feec65bd","text":"Phát hiện pod đặc quyền"}
+{"id":"7f6aa22d6bb307da","text":"Thiết bị mạng · nguồn phát hiện"}
+{"id":"283f450f0141e97c","text":"Cấp phép dịch vụ AI"}
+{"id":"03c4dd14678fb2fd","text":"Chuyển trạng thái ticket bảo mật"}
+{"id":"f6e786dce9d4d211","text":"Lần kiểm tra toàn vẹn"}
+{"id":"0c956da87d0c25f4","text":"Yêu cầu cung cấp tài liệu"}
+{"id":"48a86d4854a4cb1c","text":"Cảnh báo gói bị rút"}
+{"id":"3782629807a8a751","text":"Ghi nhận khoản bồi hoàn"}
+{"id":"a74842cee2feaffa","text":"Chuyển hiện vật sang production"}
+{"id":"e597a4d0108e4c66","text":"Yêu cầu thu hồi tệp"}
+{"id":"d62973235afb39f6","text":"Thay đổi vá ảo WAF"}
+{"id":"3f026f6244201a40","text":"Quét lớp hệ điều hành"}
+{"id":"432a5ca7f7f2657a","text":"Thay đổi vòng đời khóa client"}
+{"id":"9b26fe35eb96b9ea","text":"Phản hồi từ đơn vị lưu trữ"}
+{"id":"6d03c8205ac0a44d","text":"Số liệu lỗ hổng theo ngày"}
+{"id":"1a87aa9cb4cd75f5","text":"Đề nghị gỡ trang giả"}
+{"id":"5fb4b67494c7283d","text":"Ticket"}
+{"id":"c7ff63b59a25c61c","text":"Thông tin lỗ hổng NVD"}
+{"id":"44d41d0ea7b2fd22","text":"Trạng thái ticket cuối tháng"}
+{"id":"17e5f5f22d174e9f","text":"Đối soát sau nghỉ việc"}
+{"id":"b58bb466bd25173b","text":"Thỏa thuận ngày công bố"}
+{"id":"8b53114f74958f46","text":"Lệnh tạm giữ pháp lý"}
+{"id":"02ee37e8384251a0","text":"Xác thực người yêu cầu"}
+{"id":"21e4c35b7f203ca8","text":"Phân công cải thiện kiểm soát"}
+{"id":"ceda76405ac01382","text":"Lượt đẩy mã bị từ chối"}
+{"id":"7da830f198199ddf","text":"Kiểm tra phạm vi chương trình"}
+{"id":"8604e5d7f17eaf7d","text":"Tuân thủ theo ngày"}
+{"id":"b74092b9cb19628a","text":"Yêu cầu pentest · công cụ"}
+{"id":"5853ad699038ca70","text":"Sổ đăng ký rủi ro"}
+{"id":"4bb857b75606debe","text":"Phát hiện thay đổi máy chủ tên"}
+{"id":"936107695db33a14","text":"Lịch sử trạng thái lỗ hổng"}
+{"id":"dabd7b75ac2539fe","text":"Thẩm định mục đích sử dụng"}
+{"id":"58ac28e3691e3365","text":"Tài sản OT · nguồn dữ liệu"}
+{"id":"290acaebe7dd7a5c","text":"Xác minh chủ sở hữu"}
+{"id":"6b4c32b136de28fc","text":"Phát hiện quy tắc bị che"}
+{"id":"5d9eb2de6c00268d","text":"Thay đổi cài đặt agent EDR"}
+{"id":"e4cb33fb2c0c09ba","text":"Phát hiện bí mật trong commit"}
+{"id":"20c187c10de48c73","text":"Kiến nghị cải tiến"}
+{"id":"64ff3ffe295cec21","text":"Báo cáo bổ sung"}
+{"id":"e17bb6651c30592d","text":"Kiểm tra chính sách hạ tầng"}
+{"id":"daad57af35731b79","text":"Lỗi đồng bộ quyền"}
+{"id":"ad58c55d792b61b3","text":"Chuyển trạng thái đồng hồ SLA"}
+{"id":"36dde30b738c39b3","text":"Kiến nghị giảm quyền"}
+{"id":"56646e76ca973765","text":"Danh mục lỗ hổng đã bị khai thác"}
+{"id":"b4255b1fd55a9345","text":"Danh mục tài sản"}
+{"id":"49ac3dbe0d15b312","text":"Liên kết của ticket"}
+{"id":"ca9487f9a812f8df","text":"Liên kết tiến trình"}
+{"id":"4d8033f3b34d2ab3","text":"Tái xác thực định kỳ"}
+{"id":"425746c96a5701e2","text":"Tạo vùng công việc"}
+{"id":"bb72c269d851dc3e","text":"Phản hồi từ bên xử lý"}
+{"id":"bcc289455d596fc2","text":"Xuất bản SBOM"}
+{"id":"374dac0a41e767a5","text":"Tuân thủ cấu hình"}
+{"id":"ab6c120f0f98a2e9","text":"Kiểm tra danh sách cho phép"}
+{"id":"cf5fea26bab1108b","text":"Biên bản làm sạch môi trường"}
+{"id":"e7011d390386857f","text":"Phản hồi của đơn vị"}
+{"id":"bd91fbb0fed10c41","text":"Biến động chỗ sử dụng phần mềm"}
+{"id":"06c19e4db25e5733","text":"Phiên xác thực máy quét"}
+{"id":"2813e6bad99dd231","text":"Thu hồi phiên bản luật"}
+{"id":"53e4bf721a7d6538","text":"Cấp tài khoản thử nghiệm"}
+{"id":"efd68625a513f41f","text":"Sổ đăng ký rủi ro · biện pháp kiểm soát"}
+{"id":"104d50e931cfd94f","text":"Xác minh bản sao đã xóa"}
+{"id":"0c82eb0b57a2a1c4","text":"Ý kiến phản biện độc lập"}
+{"id":"bb650660f3bc8c47","text":"Gắn mã kiểm kê"}
+{"id":"db3d13c94db8bcba","text":"Đánh giá tài sản OT"}
+{"id":"11dc9b99cd0e577a","text":"Thay đổi hiệu lực chỉ dấu"}
+{"id":"78eeccb5c387af7d","text":"Nâng mức xác thực"}
+{"id":"d28743e01cbb8317","text":"Vấn đề rủi ro"}
+{"id":"7a4ee397fe4e21dc","text":"Xác nhận dương tính giả"}
+{"id":"b8041494d681802d","text":"Sổ đăng ký rủi ro · tài sản"}
+{"id":"19ebdf46ae7fdf03","text":"Mua quyền sử dụng"}
+{"id":"d182263b14262e08","text":"Rủi ro OT"}
+{"id":"1c29251b2757b441","text":"Xác suất khai thác EPSS"}
+{"id":"c95f92e90dd39f1a","text":"Đánh giá tại cơ sở"}
+{"id":"e477c0397a13c1fb","text":"Tạo phiên bản bí mật"}
+{"id":"181ac53e373d8449","text":"Rà soát quyền ứng dụng"}
+{"id":"2828d2db406ee164","text":"Tải ảnh từ registry"}
+{"id":"c9118ba9a96b26ef","text":"Đề xuất gỡ luật nhàn rỗi"}
+{"id":"3a41745792d289bb","text":"Phần mềm cài trên máy chủ · nguồn cài đặt"}
+{"id":"6cbc01aeb73e6649","text":"Loại tín hiệu nhiễu"}
+{"id":"00a23c525485ac4f","text":"Phản hồi phân giải"}
+{"id":"b6df0499b56b6b9d","text":"Tái xuất hiện sau vá"}
+{"id":"bef98f094efec726","text":"Cấu hình sai trên cloud"}
+{"id":"15bc8507a72b58a7","text":"Danh mục CVE hợp nhất"}
+{"id":"3fe07b8b75702322","text":"Đầu việc xử lý rủi ro"}
+{"id":"4d0e9e040eaa2ac7","text":"Ánh xạ sản phẩm CPE"}
+{"id":"8c73d29bfed7c836","text":"Thao tác vá trên máy"}
+{"id":"7c6dd51056c6097e","text":"Bàn giao thiết bị bảo hành"}
+{"id":"ca49bffdea503892","text":"Phân lịch trực"}
+{"id":"282438269b9251be","text":"Giải trình biến động"}
+{"id":"5d261d224d97d187","text":"Kiểm tra sau khắc phục"}
+{"id":"081b58501578b7e2","text":"Thao tác mã hóa và giải mã KMS"}
+{"id":"9c55283a76b752b0","text":"Tài nguyên cloud · thẻ"}
+{"id":"8aba64a228679266","text":"Lượt quét CI/CD"}
+{"id":"95cd77a4befa2469","text":"Thêm quyền thành phần"}
+{"id":"7861f3d84fef569f","text":"Ứng viên tài khoản trùng người"}
+{"id":"d5c7dc93b95c2b15","text":"Danh mục đơn vị sở hữu"}
+{"id":"d5cd82f3791af327","text":"Cảnh báo truy cập từ mạng IT"}
+{"id":"975cf3a6f9a0c1da","text":"Yêu cầu bỏ qua quy tắc"}
+{"id":"159ffdb349718cb4","text":"Báo cáo quét được nhập"}
+{"id":"1dd07fa667b0f9a3","text":"Lượt liên lạc khẩn"}
+{"id":"b1c8198fe7811df2","text":"Nhập bí mật có sẵn"}
+{"id":"2a70b2e1d34be9a7","text":"Ký điều khoản bảo vệ"}
+{"id":"4571bfa57dc7ce43","text":"Bản tin nhà cung cấp"}
+{"id":"e9e0e5f4e9b477ec","text":"Lỗ hổng ứng dụng"}
+{"id":"9b467e822729eccf","text":"Quyền của tài khoản"}
+{"id":"84564e2b532bd403","text":"Lượt kiểm thử mô hình"}
+{"id":"e1856bbe047da93d","text":"Phản đối thay đổi"}
+{"id":"5daebe5debb50e8f","text":"Lượt truy xuất đoạn ghi"}
+{"id":"f1a0685dc1ccd2fc","text":"Máy trạm · nguồn phát hiện"}
+{"id":"e610d16d942a07d5","text":"Máy chủ · địa chỉ IP"}
+{"id":"a9a6ecc6a49bff5f","text":"Bật chế độ bất biến"}
+{"id":"a2accd1827a7ce8f","text":"Tài khoản"}
+{"id":"353ca1546571d1f6","text":"Xóa mục chính sách"}
+{"id":"3a4084061040a44a","text":"Gợi ý nhãn tự động"}
+{"id":"082ceaaddc87c8dc","text":"Thay đổi kết nối thiết bị ngoại vi"}
+{"id":"465de68fe284641a","text":"Yêu cầu duyệt thủ công"}
+{"id":"d3cd52d126640d7f","text":"Kết quả kiểm tra tuân thủ"}
+{"id":"4436369a0f8031b6","text":"Yêu cầu cấp hoặc cấp lại chứng thư"}
+{"id":"7bf15a8a38914cc5","text":"Làm sạch môi trường build"}
+{"id":"19b8c7a93aaef52b","text":"Cấu hình sai trên cloud · khung kiểm soát"}
+{"id":"1a48b75db6e9e93a","text":"Dự thảo phiên bản"}
+{"id":"1555d45093c7f029","text":"Cài ảnh hệ điều hành"}
+{"id":"968bd3a5169c8ed4","text":"Yêu cầu chấm lại"}
+{"id":"862b742046f8352e","text":"Nạp chương trình"}
+{"id":"b24ec98e32ef67af","text":"Yêu cầu pentest"}
+{"id":"f18718f372b16ef4","text":"Kiểm thử luật SIEM"}
+{"id":"cd4a7e94700612e1","text":"Cấp quyền khách"}
+{"id":"e24bc72059201e02","text":"Lỗ hổng trên tài sản"}
+{"id":"28d197a425a1e1ba","text":"Lịch sử cập nhật ticket"}
+{"id":"ce4f6cce9ab84baa","text":"Lượt dò trường nhạy cảm"}
+{"id":"a0a82a1556fffa47","text":"Kiểm tra điều kiện vào hệ thống"}
+{"id":"46b15687b2cd3a45","text":"Thiết lập vùng hoạt động"}
+{"id":"6825291affea07c0","text":"Lịch sử đánh giá rủi ro"}
+{"id":"69b630ee8bbe40f2","text":"Tổng hợp theo loại lỗ hổng"}
+{"id":"c5b1457c0f00191b","text":"Ticket ở trạng thái cuối"}
+{"id":"95e7426e6c8b10b8","text":"Lỗ hổng từ quét CI/CD · nhánh mã nguồn"}
+{"id":"0e8b0bb49df33fd6","text":"Xác lập RPO"}
+{"id":"277cbd87d8cc1ad7","text":"Ticket · nhãn"}
+{"id":"48cbe802f4e875b3","text":"Bất thường hành vi"}
+{"id":"5e3cc6de3b470e96","text":"Sự cố làm mát"}
+{"id":"7d94960fb5a0a5dd","text":"Khai báo ranh giới tin cậy"}
+{"id":"7e90ca93646c196d","text":"Cảnh báo đi theo người khác"}
+{"id":"c10a8f89cbc16d65","text":"Lần mở khóa cứu hộ"}
+{"id":"9903e5929ac8df05","text":"Tạo vector biểu diễn"}
+{"id":"8c7c438bb8b6051a","text":"Chuyển tiếp cho chuyên viên"}
+{"id":"d79a4f94dd75c67e","text":"Kích hoạt quyền vượt chuẩn"}
+{"id":"c583e3397b5a2d38","text":"Máy chủ · nhóm sở hữu"}
+{"id":"f5008f0a9fe088f8","text":"Thay đổi quan hệ tin cậy workload"}
+{"id":"0f65067e27278038","text":"Phản hồi chất lượng phát hiện"}
+{"id":"d7588ab9d0bc6424","text":"Kiểm tra năng lực tối thiểu"}
+{"id":"e42e50a75d497afe","text":"Thao tác xử lý tệp nghi vấn"}
+{"id":"f616a1f5553d3610","text":"Lỗ hổng hạ tầng · ticket"}
+{"id":"6be3f016d97c3a31","text":"Phát hiện API ngoài danh mục"}
+{"id":"c7cdde8363df9394","text":"Lỗ hổng từ quét CI/CD"}
+{"id":"2355fb233116c950","text":"Yêu cầu pentest · hạng mục phạm vi"}
+{"id":"af4362561453765b","text":"Thay đổi trạng thái bảo vệ ổ đĩa"}
+{"id":"0d9ee222dc2390eb","text":"Báo mất thiết bị"}
+{"id":"1b4d074a66b57fcc","text":"Ticket gắn rủi ro"}
+{"id":"303136a7b2b60683","text":"Phần mềm cài trên máy chủ"}
+{"id":"67ce9088b7431ea8","text":"Quyết định cho phép phục hồi"}
+{"id":"7a9a34d27482bb4c","text":"Rủi ro OT theo ngày"}
+{"id":"ebad69bdb3ef16db","text":"Dịch vụ ngoài danh mục · quốc gia đích"}
+{"id":"52406e4b9b0d99ee","text":"Lỗ hổng hạ tầng · mã CVE"}
+{"id":"f8d5844861c59657","text":"Phê chuẩn phiên"}
+{"id":"9c5cb9575da5486e","text":"Hợp nhất vai trò"}
+{"id":"840b92457dff53d4","text":"Phát hiện pentest"}
+{"id":"80dbf2d2f4c55af3","text":"Lần làm mới token"}
+{"id":"d48dc094dbecbb61","text":"Xác định tương thích phần cứng"}
+{"id":"6d048f6953a76fb8","text":"Đối soát số sự kiện"}
+{"id":"e6b94e379c4fa44e","text":"Ghi danh MDM"}
+{"id":"d4b1d16f5ba36225","text":"Lượt vượt ngân sách"}
