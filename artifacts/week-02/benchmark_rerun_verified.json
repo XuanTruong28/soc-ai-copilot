@@ -1,0 +1,573 @@
+{
+  "script_version": "2.0-week2-state",
+  "started_utc": "2027-01-02T04:58:13.051721+00:00",
+  "scope": "local self-verification; independent reproduction not established",
+  "port": 18123,
+  "readonly": 1,
+  "checks": [
+    {
+      "check": "public/private manifests v1.1",
+      "status": "PASS"
+    },
+    {
+      "check": "28 SQL hashes and statement shapes",
+      "status": "PASS"
+    },
+    {
+      "check": "Week 2 container identity, port and read-only session",
+      "status": "PASS"
+    },
+    {
+      "check": "Week 2 finding aggregate metrics",
+      "status": "PASS"
+    }
+  ],
+  "cases": [
+    {
+      "case": "D01",
+      "sql_sha256": "dc4f33529e3bba84a67f45761fba365f1da968eb7316c9a291b5a8aba82dbb83",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.028
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.011
+        }
+      ]
+    },
+    {
+      "case": "D02",
+      "sql_sha256": "bae0c81428e830ffc0bd232b9d22217e7a16ed483cdcac221b5dd252ce6cbf7b",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0081
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0058
+        }
+      ]
+    },
+    {
+      "case": "D03",
+      "sql_sha256": "a04e918424ed2b1f7673b9294f3ec44f5faf41e14e14f243b2759072c2656cad",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0155
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0059
+        }
+      ]
+    },
+    {
+      "case": "D04",
+      "sql_sha256": "14eb795fd2ba473a0269eb338749038ee362b81413f0c383acd4c08360dfd09b",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0181
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0082
+        }
+      ]
+    },
+    {
+      "case": "D05",
+      "sql_sha256": "ebcf606198f7d20a8dc1151d41144d6ac22ef1ce25400a0de2002f2c6fd345a7",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0244
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0095
+        }
+      ]
+    },
+    {
+      "case": "D06",
+      "sql_sha256": "86a5a0d03b3277d479392880f4aa32f460dcc598747c993d3623aceda7224f3b",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.2369
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.3371
+        }
+      ]
+    },
+    {
+      "case": "D11",
+      "sql_sha256": "3a0cb31d1c23ba6b6576ba2b2b30df6209027a38091c53650d9849717940d3db",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0078
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.005
+        }
+      ]
+    },
+    {
+      "case": "D12",
+      "sql_sha256": "56a3ba3009ce619756d7d588bda9f890bba3288a79db03773be675465cd6015f",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0065
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0041
+        }
+      ]
+    },
+    {
+      "case": "D13",
+      "sql_sha256": "9ba0dbf1cef527c6ee3a61addaaab8237904e267bad445948bd581b5c752f717",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0104
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.006
+        }
+      ]
+    },
+    {
+      "case": "D14",
+      "sql_sha256": "426f66dc988498cc802712cfe0764cdde6874540863a053191affb28f4d82ed3",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0054
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0058
+        }
+      ]
+    },
+    {
+      "case": "D15",
+      "sql_sha256": "f97fc3a77cc2a2267671f1221cd9624f7ca36e27e976cd94de2dba483ceb8a86",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0115
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0664
+        }
+      ]
+    },
+    {
+      "case": "D16",
+      "sql_sha256": "53dfd8112f5b0b2314442aaa1bc1df1f850bf3a363356b241539e2316f4af1ab",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.008
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0049
+        }
+      ]
+    },
+    {
+      "case": "D17",
+      "sql_sha256": "fa999e044709a71ad16e228be0ba3cb9f475d081dc3aa72a2ab5fbc29ce68269",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0168
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0157
+        }
+      ]
+    },
+    {
+      "case": "D18",
+      "sql_sha256": "45381f56e1f5038dbee0da4c2ded615d67932042380a95417dc0d808d3a4f2a9",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0088
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0072
+        }
+      ]
+    },
+    {
+      "case": "D19",
+      "sql_sha256": "a5f84e200984c5880e3195a2c4ce5318f5bef96c84cff3e44d6ab68dd08c5600",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0414
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.045
+        }
+      ]
+    },
+    {
+      "case": "D20",
+      "sql_sha256": "c655cd56cf35e905a37a8a221d0bee950dfab5ccf551881b3fefddb953478b93",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 4,
+          "elapsed_seconds": 0.0137
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 4,
+          "elapsed_seconds": 0.0112
+        }
+      ]
+    },
+    {
+      "case": "T01",
+      "sql_sha256": "fa7c2fda734c3d0196217522ffa69383aba628bff3548c00a0ac1d232ce9137b",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0058
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0057
+        }
+      ]
+    },
+    {
+      "case": "T02",
+      "sql_sha256": "fdba312f95f6fa90902cf2f1f3ac8f37f430c286ed0b92b2532986eecae9df13",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0109
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0059
+        }
+      ]
+    },
+    {
+      "case": "T03",
+      "sql_sha256": "f96c27bee167ec1d09185f333a8ecaccb08ef45df413902ca18a6f634cc80123",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0057
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0056
+        }
+      ]
+    },
+    {
+      "case": "T04",
+      "sql_sha256": "075c92e0f64ca1111f23a58431236b590f6899557f441158435d182675511d61",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0059
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0063
+        }
+      ]
+    },
+    {
+      "case": "T05",
+      "sql_sha256": "3e7e7b9df7931e6dd2ec178c98b6afc3f77552d6e4062f46c57877bd0e94aca8",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0063
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.0065
+        }
+      ]
+    },
+    {
+      "case": "T06",
+      "sql_sha256": "1116773d3afc6119c3fee42198510688d0346204b1191a2a605375af36739025",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.1628
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 5,
+          "elapsed_seconds": 0.1165
+        }
+      ]
+    },
+    {
+      "case": "T07",
+      "sql_sha256": "b818dbc163f27bb4555c8c7ac8808ffd86435fea1a8cc46012e3283ad8ac2197",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0078
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0068
+        }
+      ]
+    },
+    {
+      "case": "T08",
+      "sql_sha256": "e35dc355789535537e2b99e2e22739bba2dabe4b42f278cdff05fa3ae8d8bab5",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0077
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 3,
+          "elapsed_seconds": 0.0082
+        }
+      ]
+    },
+    {
+      "case": "T09",
+      "sql_sha256": "2cefd8a62fdc02d3c43a6485223da65f12d127de084656c1d61e375848b53f00",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 4,
+          "elapsed_seconds": 0.0084
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 4,
+          "elapsed_seconds": 0.0087
+        }
+      ]
+    },
+    {
+      "case": "T10",
+      "sql_sha256": "0c88dfdf29aee8e0c937753ebfce639609773cedd36878239f972de3d2d6a071",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0072
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.009
+        }
+      ]
+    },
+    {
+      "case": "T11",
+      "sql_sha256": "07e6e1006794eb734980a5ef876167853fe4a8a5f7cd445dbc662d0a8ca012c8",
+      "ordered_comparison": true,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 2,
+          "elapsed_seconds": 0.0063
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 2,
+          "elapsed_seconds": 0.0072
+        }
+      ]
+    },
+    {
+      "case": "T12",
+      "sql_sha256": "ce5586cb321c72789f27eaff6f22e68ced07fb7bacb06d1090c862325649a4e4",
+      "ordered_comparison": false,
+      "runs": [
+        {
+          "run": 1,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.008
+        },
+        {
+          "run": 2,
+          "status": "PASS",
+          "actual_row_count": 1,
+          "elapsed_seconds": 0.0058
+        }
+      ]
+    }
+  ],
+  "ground_truth_sha256": "9338933df28c4fb9866aff60b22ab4b752f283b02584a97c8b7290fe82a23bf1",
+  "connection_policy": "Existing Week 2 read-only profile, no setting changes; HTTP socket timeout 25 seconds; response cap 8 MiB",
+  "dataset_check_limit": "Finding aggregates only; does not prove all source table contents identical",
+  "passed_both_runs": 28,
+  "status": "PASS",
+  "limits": [
+    "Does not establish semantic correctness of gold SQL",
+    "Does not test 12 behavior cases",
+    "Does not execute zero-result control SQL",
+    "No independent person or machine verified",
+    "ORDER BY detected conservatively anywhere in SQL; otherwise compare row multisets",
+    "Canonical integer strings and integers compare equally for ClickHouse JSON compatibility"
+  ],
+  "finished_utc": "2027-01-02T04:58:14.667520+00:00"
+}

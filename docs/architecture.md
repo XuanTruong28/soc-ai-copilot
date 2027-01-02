@@ -125,3 +125,9 @@ Ambiguous ticket status requests clarification before data execution.
 
 See the [current evaluation protocol](evaluation.md#fact-selection-experiment) and [Week 2 validation](verification.md). The original data/validation_summary.json must be interpreted with its input version. Cross-machine setup remains unverified.
 <!-- /SOC31C -->
+
+
+<!-- WEEK2_CURRENT_PLAN -->
+## Tài liệu tuần 2 hiện hành
+
+Kế hoạch chọn fact được quản lý tại [kế hoạch đánh giá](evaluation.md). Các mốc kiểm chứng lịch sử ở trên giữ nguyên phạm vi và phiên bản của lần ghi nhận.

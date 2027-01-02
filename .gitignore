@@ -185,3 +185,6 @@ Desktop.ini
 .DS_Store
 
 # END WEEK1 PRE-PUSH RULES
+
+# Frozen evaluation mapping included in the handoff.
+!/evaluation/benchmark_v1_1/reference/data/prompt_key.json

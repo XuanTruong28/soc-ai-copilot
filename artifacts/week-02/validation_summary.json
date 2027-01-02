@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-25",
+  "dataset": "synthetic-v2-primary-first",
+  "metrics": {
+    "at_snapshot": 15000,
+    "distinct_cves": 8324,
+    "findings": 15000,
+    "overdue": 6524,
+    "overdue_kev": 1512,
+    "unknown_overdue": 525
+  },
+  "other_machine": "pending",
+  "prior_report": {
+    "path": "data/validation_summary.json",
+    "scope": "preserved legacy evidence, not the current metric source",
+    "sha256": "6ff6ace4dbd96272ac9d1621901296414de5f995f260d46604bd9daf3197cb16"
+  },
+  "scope": "fact_findings aggregate checks only",
+  "source": "soc-clickhouse-week2",
+  "sql": "SELECT count() AS findings, uniqExact(cve_id) AS distinct_cves, countIf(is_overdue) AS overdue, countIf(is_overdue AND is_kev) AS overdue_kev, countIf(isNull(is_overdue)) AS unknown_overdue, countIf(snapshot_date=toDate('2026-12-25')) AS at_snapshot FROM fact_findings",
+  "tests": {
+    "integration": 178,
+    "skipped": 0,
+    "unit": 504
+  }
+}

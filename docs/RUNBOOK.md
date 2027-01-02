@@ -214,3 +214,9 @@ See the [current evaluation protocol](evaluation.md#fact-selection-experiment) a
 
 
 [Kiểm chứng trên máy mới](verification.md). Mẫu .env.example để trống mật khẩu. Tự đặt giá trị riêng nếu chạy Compose.
+
+
+<!-- WEEK2_CURRENT_PLAN -->
+## Tài liệu tuần 2 hiện hành
+
+Kế hoạch chọn fact được quản lý tại [kế hoạch đánh giá](evaluation.md). Các mốc kiểm chứng lịch sử ở trên giữ nguyên phạm vi và phiên bản của lần ghi nhận.
